@@ -1,0 +1,142 @@
+{
+ "messages": [
+  {
+   "message_id": "IMU_DATA",
+   "call_id": "DESIGN-MSG-IMU_DATA",
+   "producer_module": "MOD-IMU-DRV",
+   "consumer_modules": [
+    "MOD-FLIGHT",
+    "MOD-INPUT"
+   ],
+   "period_ms": 20,
+   "evidence_chunks": [
+    "CH-MSG-IMU_DATA",
+    "CH-SENSOR-IMU",
+    "CH-SRS-022"
+   ]
+  },
+  {
+   "message_id": "BARO_DATA",
+   "call_id": "DESIGN-MSG-BARO_DATA",
+   "producer_module": "MOD-BARO-DRV",
+   "consumer_modules": [
+    "MOD-FLIGHT",
+    "MOD-INPUT"
+   ],
+   "period_ms": 40,
+   "evidence_chunks": [
+    "CH-MSG-BARO_DATA",
+    "CH-SENSOR-BARO"
+   ]
+  },
+  {
+   "message_id": "GNSS_DATA",
+   "call_id": "DESIGN-MSG-GNSS_DATA",
+   "producer_module": "MOD-GNSS-DRV",
+   "consumer_modules": [
+    "MOD-DOWNLINK",
+    "MOD-FLIGHT",
+    "MOD-INPUT"
+   ],
+   "period_ms": 200,
+   "evidence_chunks": [
+    "CH-MSG-GNSS_DATA",
+    "CH-SENSOR-GNSS"
+   ]
+  },
+  {
+   "message_id": "BATT_DATA",
+   "call_id": "DESIGN-MSG-BATT_DATA",
+   "producer_module": "MOD-BATT-DRV",
+   "consumer_modules": [
+    "MOD-DOWNLINK",
+    "MOD-FLIGHT",
+    "MOD-INPUT"
+   ],
+   "period_ms": 100,
+   "evidence_chunks": [
+    "CH-MSG-BATT_DATA",
+    "CH-SENSOR-BATT"
+   ]
+  },
+  {
+   "message_id": "GND_CMD",
+   "call_id": "DESIGN-MSG-GND_CMD",
+   "producer_module": "MOD-RADIO-RX",
+   "consumer_modules": [
+    "MOD-FLIGHT",
+    "MOD-INPUT"
+   ],
+   "period_ms": 0,
+   "evidence_chunks": [
+    "CH-MSG-GND_CMD",
+    "CH-SRS-026"
+   ]
+  },
+  {
+   "message_id": "PYRO_CMD",
+   "call_id": "DESIGN-MSG-PYRO_CMD",
+   "producer_module": "MOD-PYRO-CMD",
+   "consumer_modules": [
+    "MOD-PYRO-DRV"
+   ],
+   "period_ms": 0,
+   "evidence_chunks": [
+    "CH-MSG-PYRO_CMD"
+   ]
+  },
+  {
+   "message_id": "STATE_EVT",
+   "call_id": "DESIGN-MSG-STATE_EVT",
+   "producer_module": "MOD-FLIGHT",
+   "consumer_modules": [
+    "MOD-RADIO-TX"
+   ],
+   "period_ms": 0,
+   "evidence_chunks": [
+    "CH-MSG-STATE_EVT",
+    "CH-SRS-001"
+   ]
+  },
+  {
+   "message_id": "FAULT_EVT",
+   "call_id": "DESIGN-MSG-FAULT_EVT",
+   "producer_module": "MOD-FLIGHT",
+   "consumer_modules": [
+    "MOD-RADIO-TX"
+   ],
+   "period_ms": 0,
+   "evidence_chunks": [
+    "CH-MSG-FAULT_EVT",
+    "CH-SRS-023",
+    "CH-SRS-026"
+   ]
+  },
+  {
+   "message_id": "TELEMETRY",
+   "call_id": "DESIGN-MSG-TELEMETRY",
+   "producer_module": "MOD-DOWNLINK",
+   "consumer_modules": [
+    "MOD-RADIO-TX"
+   ],
+   "period_ms": 100,
+   "evidence_chunks": [
+    "CH-MSG-TELEMETRY",
+    "CH-SRS-032"
+   ]
+  },
+  {
+   "message_id": "BEACON",
+   "call_id": "DESIGN-MSG-BEACON",
+   "producer_module": "MOD-DOWNLINK",
+   "consumer_modules": [
+    "MOD-RADIO-TX"
+   ],
+   "period_ms": 1000,
+   "evidence_chunks": [
+    "CH-MSG-BEACON",
+    "CH-SRS-020"
+   ]
+  }
+ ]
+}

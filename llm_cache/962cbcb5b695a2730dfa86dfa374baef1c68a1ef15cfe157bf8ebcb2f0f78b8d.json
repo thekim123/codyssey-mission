@@ -1,0 +1,79 @@
+{
+ "prompt_sha256": "962cbcb5b695a2730dfa86dfa374baef1c68a1ef15cfe157bf8ebcb2f0f78b8d",
+ "call_id": "DESIGN-MSG-GNSS_DATA",
+ "model": "claude-opus-5-5",
+ "params": {
+  "effort": "low",
+  "structured_output": "json_schema"
+ },
+ "system": "너는 항공전자 비행 소프트웨어의 물리 아키텍처를 설계하는 엔지니어를 돕는다. 주어진 모듈 표와 근거 청크에 적힌 내용만 쓰고, 표에 없는 모듈 ID 나 근거에 없는 청크 ID 를 만들지 않는다. 응답은 지정된 JSON 스키마만 따른다.",
+ "prompt": "모듈 표(모듈 ID | 노드 | 내용):\nMOD-IMU-DRV | 노드 IMU | 장치 쪽 모듈(논리 구성요소 없음): 관성 센서 측정값 송신\nMOD-BARO-DRV | 노드 BARO | 장치 쪽 모듈(논리 구성요소 없음): 기압계 측정값 송신\nMOD-GNSS-DRV | 노드 GNSS | 장치 쪽 모듈(논리 구성요소 없음): 위성항법 측정값 송신\nMOD-BATT-DRV | 노드 BATT | 장치 쪽 모듈(논리 구성요소 없음): 배터리 전압 측정값 송신\nMOD-INPUT | 노드 OBC | LC-05 센서 및 명령 입력 처리 | 읽는 메시지 BARO_DATA, BATT_DATA, GND_CMD, GNSS_DATA, IMU_DATA | 내보내는 메시지 없음\nMOD-FLIGHT | 노드 OBC | LC-01 비행 상태 판정, LC-04 이상 감시 및 SAFE 처리 | 읽는 메시지 BARO_DATA, BATT_DATA, GND_CMD, GNSS_DATA, IMU_DATA | 내보내는 메시지 FAULT_EVT, STATE_EVT\nMOD-PYRO-CMD | 노드 OBC | LC-02 점화 구동 명령 | 읽는 메시지 없음 | 내보내는 메시지 PYRO_CMD\nMOD-DOWNLINK | 노드 OBC | LC-03 원격 측정 및 회수 비컨 | 읽는 메시지 BATT_DATA, GNSS_DATA | 내보내는 메시지 BEACON, STATE_EVT, TELEMETRY\nMOD-PYRO-DRV | 노드 PYRO | 장치 쪽 모듈(논리 구성요소 없음): 점화 명령 수신\nMOD-RADIO-TX | 노드 RADIO | 장치 쪽 모듈(논리 구성요소 없음): 지상으로 보내는 메시지 수신(송신기)\nMOD-RADIO-RX | 노드 RADIO | 장치 쪽 모듈(논리 구성요소 없음): 지상국 명령을 받아 OBC 로 넘김(수신기)\n\n근거 청크(줄마다 [청크 ID] 본문):\n[CH-MSG-GNSS_DATA] 메시지 GNSS_DATA: 위성항법 수신기 측정값. fix 는 0(없음), 2(2차원), 3(3차원). 생산자 GNSS, 소비자 OBC, 주기 200 ms. 필드 lat_deg (float, 단위 deg, 범위 -90 부터 90 까지); lon_deg (float, 단위 deg, 범위 -180 부터 180 까지); alt_m (float, 단위 m, 범위 -500 부터 20000 까지); fix (int, 단위 enum, 범위 0 부터 3 까지)\n[CH-SENSOR-GNSS] 센서 GNSS: 위성항법 수신기. 주기 200 ms, 출력 메시지 GNSS_DATA\n[CH-CPU-OBC] 프로세서 OBC: 비행 컴퓨터. 입력 메시지를 프레임 단위로 처리. 프레임 주기 20 ms\n[CH-SRS-022] SRS-022 (state ALL test) 상위 SYS-009. BOOST, COAST, APOGEE, DESCENT 상태에서 마지막 IMU_DATA 를 받은 시각보다 200 ms 를 넘겨 지난 메시지를 받으면 그 메시지에서 SAFE 로 전이한다.\n[CH-SRS-013] SRS-013 (state COAST test) 상위 SYS-006. BOOST 나 COAST 상태에서 BOOST 로 전이한 시각부터 25000 ms 이상 지난 메시지를 처음 받으면 그 메시지에서 APOGEE 로 전이한다.\n[CH-SRS-028] SRS-028 (performance SAFE analysis) 상위 SYS-009. SAFE 전이 판단은 그 원인이 된 메시지를 처리하는 동안 끝나야 한다.\n[CH-SRS-036] SRS-036 (function ALL inspection) 상위 SYS-012. 비행 제어 코드는 입력 메시지를 처리하는 동안 파일이나 네트워크에 접근하지 않는다.\n[CH-SRS-032] SRS-032 (function ALL test) 상위 SYS-011. TELEMETRY 를 100 ms 마다 내보내며 state, altitude_m, batt_v 를 담는다.\n[CH-SRS-021] SRS-021 (performance RECOVERY test) 상위 SYS-008. RECOVERY 로 전이한 뒤 첫 BEACON 은 1000 ms 안에 내보내야 한다.\n\n작업: 메시지 GNSS_DATA 의 생산자 모듈 하나와 소비자 모듈을 위 모듈 표에서 고른다.\n- producer_module: 이 메시지를 처음 만들어 내보내는 모듈 하나. 메시지 청크에 적힌 생산자 노드에 있는 모듈이어야 한다. 생산자가 GROUND(지상국)이면 노드가 아니므로 지상국 명령 수신 모듈 MOD-RADIO-RX 를 고른다.\n- consumer_modules: 이 메시지를 받아 읽는 모듈 전부. 메시지 청크에 적힌 소비자 노드에 있는 모듈만 고르고, 소비자 노드마다 하나 이상 있어야 한다. 소비자 노드가 OBC 이면 모듈 표에서 이 메시지를 읽는 모듈을 모두 고른다.\n- evidence_chunks: 판단에 쓴 청크 ID 목록. 이 메시지의 메시지 청크를 반드시 포함하고 위 근거에 있는 ID 만 쓴다",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "producer_module",
+   "consumer_modules",
+   "evidence_chunks"
+  ],
+  "properties": {
+   "producer_module": {
+    "type": "string",
+    "enum": [
+     "MOD-IMU-DRV",
+     "MOD-BARO-DRV",
+     "MOD-GNSS-DRV",
+     "MOD-BATT-DRV",
+     "MOD-INPUT",
+     "MOD-FLIGHT",
+     "MOD-PYRO-CMD",
+     "MOD-DOWNLINK",
+     "MOD-PYRO-DRV",
+     "MOD-RADIO-TX",
+     "MOD-RADIO-RX"
+    ]
+   },
+   "consumer_modules": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "enum": [
+      "MOD-IMU-DRV",
+      "MOD-BARO-DRV",
+      "MOD-GNSS-DRV",
+      "MOD-BATT-DRV",
+      "MOD-INPUT",
+      "MOD-FLIGHT",
+      "MOD-PYRO-CMD",
+      "MOD-DOWNLINK",
+      "MOD-PYRO-DRV",
+      "MOD-RADIO-TX",
+      "MOD-RADIO-RX"
+     ]
+    }
+   },
+   "evidence_chunks": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "pattern": "CH-[A-Z]+-[A-Za-z0-9_-]+"
+    }
+   }
+  }
+ },
+ "schema_failures": [],
+ "response": {
+  "producer_module": "MOD-GNSS-DRV",
+  "consumer_modules": [
+   "MOD-INPUT",
+   "MOD-FLIGHT",
+   "MOD-DOWNLINK"
+  ],
+  "evidence_chunks": [
+   "CH-MSG-GNSS_DATA",
+   "CH-SENSOR-GNSS"
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "settings": {
+  "provider": "claude-cli",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "structured_output": "json_schema",
+  "tools": "none",
+  "temperature": "설정 불가(이 모델과 CLI 는 temperature 인자를 받지 않음)",
+  "element_ids": "인용 요구사항 ID 에서 코드로 정함"
+ },
+ "calls": 10,
+ "schema_failures": 0,
+ "structure": {
+  "IMU_DATA": [
+   "MOD-IMU-DRV",
+   "MOD-FLIGHT",
+   "MOD-INPUT"
+  ],
+  "BARO_DATA": [
+   "MOD-BARO-DRV",
+   "MOD-FLIGHT",
+   "MOD-INPUT"
+  ],
+  "GNSS_DATA": [
+   "MOD-GNSS-DRV",
+   "MOD-DOWNLINK",
+   "MOD-FLIGHT",
+   "MOD-INPUT"
+  ],
+  "BATT_DATA": [
+   "MOD-BATT-DRV",
+   "MOD-DOWNLINK",
+   "MOD-FLIGHT",
+   "MOD-INPUT"
+  ],
+  "GND_CMD": [
+   "MOD-RADIO-RX",
+   "MOD-FLIGHT",
+   "MOD-INPUT"
+  ],
+  "PYRO_CMD": [
+   "MOD-PYRO-CMD",
+   "MOD-PYRO-DRV"
+  ],
+  "STATE_EVT": [
+   "MOD-FLIGHT",
+   "MOD-RADIO-TX"
+  ],
+  "FAULT_EVT": [
+   "MOD-FLIGHT",
+   "MOD-RADIO-TX"
+  ],
+  "TELEMETRY": [
+   "MOD-DOWNLINK",
+   "MOD-RADIO-TX"
+  ],
+  "BEACON": [
+   "MOD-DOWNLINK",
+   "MOD-RADIO-TX"
+  ]
+ }
+}

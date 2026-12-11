@@ -22,3 +22,22 @@ statemodel:
   query_templates:
     - "{state} 상태에서 받으면 {state} 에서 다른 상태로 전이한다"
     - "{state} 상태에서 SAFE 로 전이하면 FAULT_EVT 를 내보낸다. PYRO_CMD"
+
+design:
+  top_k: 6                      # 메시지 하나당 SRS 청크 수
+  query_template: "{message_id} 메시지를 받거나 내보내는 요구사항"
+  ground_rx_module: MOD-RADIO-RX   # GND_CMD 의 생산자 GROUND 는 노드가 아니므로 RADIO 노드의 이 수신 모듈이 생산자 (출력 규격)
+  # 모듈 배치는 직접 정했다. 이유는 docs/REPORT.md 의 대상 시스템 이해 절.
+  # OBC 는 4개 모듈이다. FAULT_EVT 를 내보내는 LC-01 과 LC-04 를 한 모듈에 두어 메시지마다 생산자 모듈이 하나가 되게 했다.
+  modules:
+    - {id: MOD-IMU-DRV,   node_id: IMU,   component_ids: [], note: 관성 센서 측정값 송신}
+    - {id: MOD-BARO-DRV,  node_id: BARO,  component_ids: [], note: 기압계 측정값 송신}
+    - {id: MOD-GNSS-DRV,  node_id: GNSS,  component_ids: [], note: 위성항법 측정값 송신}
+    - {id: MOD-BATT-DRV,  node_id: BATT,  component_ids: [], note: 배터리 전압 측정값 송신}
+    - {id: MOD-INPUT,     node_id: OBC,   component_ids: [LC-05]}         # 센서 및 명령 입력 처리
+    - {id: MOD-FLIGHT,    node_id: OBC,   component_ids: [LC-01, LC-04]}  # 비행 상태 판정 + 이상 감시 및 SAFE 처리
+    - {id: MOD-PYRO-CMD,  node_id: OBC,   component_ids: [LC-02]}         # 점화 구동 명령
+    - {id: MOD-DOWNLINK,  node_id: OBC,   component_ids: [LC-03]}         # 원격 측정 및 회수 비컨
+    - {id: MOD-PYRO-DRV,  node_id: PYRO,  component_ids: [], note: 점화 명령 수신}
+    - {id: MOD-RADIO-TX,  node_id: RADIO, component_ids: [], note: 지상으로 보내는 메시지 수신(송신기)}
+    - {id: MOD-RADIO-RX,  node_id: RADIO, component_ids: [], note: 지상국 명령을 받아 OBC 로 넘김(수신기)}
