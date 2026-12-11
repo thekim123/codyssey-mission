@@ -1,0 +1,146 @@
+{
+ "prompt_sha256": "5b603ed0e0952cfc98f68b5cde38ddc7220f047250ca8ba3e33a76b42c22e0cb",
+ "call_id": "ARCH-FN-SYS-009",
+ "model": "claude-opus-5-5",
+ "params": {
+  "effort": "low",
+  "structured_output": "json_schema"
+ },
+ "system": "너는 항공전자 소프트웨어 아키텍트를 돕는다. 주어진 근거 청크에 적힌 내용만 사용하고, 근거에 없는 요구사항 ID, 청크 ID, 메시지 ID 를 만들지 않는다. 응답은 지정된 JSON 스키마만 따른다.",
+ "prompt": "주제(시스템 요구사항): SYS-009 (ALL) 상위 CON-009. 비행 제어기는 관성 센서 이상을 감지하면 안전 상태로 전환해야 한다.\n\n근거 청크(줄마다 [청크 ID] 본문):\n[CH-SENSOR-IMU] 센서 IMU: 관성 센서. 주기 20 ms, 출력 메시지 IMU_DATA\n[CH-SRS-027] SRS-027 (state SAFE test) 상위 SYS-009. SAFE 상태에서 SRS-018 과 같은 착지 조건이 성립하면 RECOVERY 로 전이한다.\n[CH-SRS-007] SRS-007 (safety PAD test) 상위 SYS-003. 무장하지 않은 동안에는 가속도 값과 관계없이 PAD 에서 다른 상태로 전이하지 않는다.\n[CH-SRS-022] SRS-022 (state ALL test) 상위 SYS-009. BOOST, COAST, APOGEE, DESCENT 상태에서 마지막 IMU_DATA 를 받은 시각보다 200 ms 를 넘겨 지난 메시지를 받으면 그 메시지에서 SAFE 로 전이한다.\n[CH-SRS-005] SRS-005 (function PAD test) 상위 SYS-003. ARM 은 마지막으로 받은 GNSS_DATA 의 fix 가 3 이고 마지막으로 받은 BATT_DATA 의 voltage_v 가 7.0 V 이상일 때만 수락한다.\n[CH-SRS-008] SRS-008 (state PAD test) 상위 SYS-004. PAD 상태에서 무장되어 있고 IMU_DATA 의 accel_z 가 30 m/s^2 이상인 표본이 연속 5개 들어오면 다섯째 표본에서 BOOST 로 전이한다.\n[CH-SRS-026] SRS-026 (safety SAFE test) 상위 SYS-009. SAFE 에 들어가면 FAULT_EVT 를 내보내고, SAFE 에서 받은 GND_CMD 는 무시한다.\n[CH-SRS-023] SRS-023 (function SAFE test) 상위 SYS-009. SRS-022 로 SAFE 에 들어가면 code 가 IMU_LOST 인 FAULT_EVT 를 내보낸다.\n[CH-SRS-024] SRS-024 (function ALL test) 상위 SYS-009. 필드 값이 인터페이스 명세의 범위를 벗어난 입력 메시지는 상태 판단에 쓰지 않고 버린다.\n[CH-SRS-028] SRS-028 (performance SAFE analysis) 상위 SYS-009. SAFE 전이 판단은 그 원인이 된 메시지를 처리하는 동안 끝나야 한다.\n[CH-SRS-019] SRS-019 (function ALL test) 상위 SYS-008. 마지막으로 받은 GNSS_DATA 의 lat_deg 와 lon_deg 를 보관한다.\n[CH-SRS-040] SRS-040 (interface ALL analysis) 상위 SYS-004. IMU_DATA 의 accel_z 는 g 단위로 받는다.\n\n작업: 근거 가운데 본문에 '상위 SYS-009.' 이 적힌 소프트웨어 요구사항(SRS)마다 그것을 구현하는 소프트웨어 기능을 하나씩 정의한다. 그런 SRS 가 없으면 functions 를 빈 목록으로 둔다.\n- name: 기능 이름(한국어 명사구)\n- req_ids: 이 기능이 구현하는 SRS ID 하나\n- inputs: 기능이 읽는 메시지 ID 목록, outputs: 기능이 내보내는 메시지 ID 목록. 근거 본문에 나온 메시지 ID 만 쓰고 없으면 빈 목록\n- evidence_chunks: 판단에 쓴 청크 ID 목록. req_ids 의 요구사항 청크를 반드시 포함하고 위 근거에 있는 ID 만 쓴다",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "functions"
+  ],
+  "properties": {
+   "functions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name",
+      "req_ids",
+      "inputs",
+      "outputs",
+      "evidence_chunks"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "req_ids": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      },
+      "inputs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "outputs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "evidence_chunks": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "schema_failures": [],
+ "response": {
+  "functions": [
+   {
+    "name": "IMU 데이터 두절 감시 및 SAFE 전이",
+    "req_ids": [
+     "SRS-022"
+    ],
+    "inputs": [
+     "IMU_DATA"
+    ],
+    "outputs": [],
+    "evidence_chunks": [
+     "CH-SRS-022",
+     "CH-SENSOR-IMU"
+    ]
+   },
+   {
+    "name": "IMU 두절 고장 이벤트 보고",
+    "req_ids": [
+     "SRS-023"
+    ],
+    "inputs": [],
+    "outputs": [
+     "FAULT_EVT"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-023",
+     "CH-SRS-022"
+    ]
+   },
+   {
+    "name": "입력 메시지 범위 검증",
+    "req_ids": [
+     "SRS-024"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "evidence_chunks": [
+     "CH-SRS-024"
+    ]
+   },
+   {
+    "name": "SAFE 진입 고장 통보 및 지상 명령 차단",
+    "req_ids": [
+     "SRS-026"
+    ],
+    "inputs": [
+     "GND_CMD"
+    ],
+    "outputs": [
+     "FAULT_EVT"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-026"
+    ]
+   },
+   {
+    "name": "SAFE 상태 착지 시 RECOVERY 전이",
+    "req_ids": [
+     "SRS-027"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "evidence_chunks": [
+     "CH-SRS-027"
+    ]
+   },
+   {
+    "name": "SAFE 전이 판단 시점 보장",
+    "req_ids": [
+     "SRS-028"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "evidence_chunks": [
+     "CH-SRS-028"
+    ]
+   }
+  ]
+ }
+}

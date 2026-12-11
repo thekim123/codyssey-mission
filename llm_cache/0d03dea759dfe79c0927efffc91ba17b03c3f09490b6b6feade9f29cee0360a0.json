@@ -1,0 +1,121 @@
+{
+ "prompt_sha256": "0d03dea759dfe79c0927efffc91ba17b03c3f09490b6b6feade9f29cee0360a0",
+ "call_id": "ARCH-FN-SYS-010",
+ "model": "claude-opus-5-5",
+ "params": {
+  "effort": "low",
+  "structured_output": "json_schema"
+ },
+ "system": "너는 항공전자 소프트웨어 아키텍트를 돕는다. 주어진 근거 청크에 적힌 내용만 사용하고, 근거에 없는 요구사항 ID, 청크 ID, 메시지 ID 를 만들지 않는다. 응답은 지정된 JSON 스키마만 따른다.",
+ "prompt": "주제(시스템 요구사항): SYS-010 (ALL) 상위 CON-009. 비행 제어기는 전원 부족을 감지하면 안전 상태로 전환해야 한다.\n\n근거 청크(줄마다 [청크 ID] 본문):\n[CH-SRS-045] SRS-045 (interface ALL inspection) 상위 SYS-010. BATT_DATA 는 BATT 에서 100 ms 주기로 받는다.\n[CH-SRS-030] SRS-030 (safety ALL test) 상위 SYS-010. 배터리 저전압 판정 기준은 voltage_v 6.8 V 미만으로 한다.\n[CH-SRS-029] SRS-029 (state ALL test) 상위 SYS-010. BOOST, COAST, APOGEE, DESCENT 상태에서 voltage_v 가 6.6 V 미만인 BATT_DATA 표본이 연속 10개 들어오면 열째 표본에서 SAFE 로 전이한다.\n[CH-SRS-007] SRS-007 (safety PAD test) 상위 SYS-003. 무장하지 않은 동안에는 가속도 값과 관계없이 PAD 에서 다른 상태로 전이하지 않는다.\n[CH-SRS-031] SRS-031 (function SAFE test) 상위 SYS-010. SRS-029 로 SAFE 에 들어가면 code 가 LOW_BATT 인 FAULT_EVT 를 내보낸다.\n[CH-SRS-027] SRS-027 (state SAFE test) 상위 SYS-009. SAFE 상태에서 SRS-018 과 같은 착지 조건이 성립하면 RECOVERY 로 전이한다.\n[CH-SRS-019] SRS-019 (function ALL test) 상위 SYS-008. 마지막으로 받은 GNSS_DATA 의 lat_deg 와 lon_deg 를 보관한다.\n[CH-SRS-040] SRS-040 (interface ALL analysis) 상위 SYS-004. IMU_DATA 의 accel_z 는 g 단위로 받는다.\n[CH-SRS-003] SRS-003 (state PAD test) 상위 SYS-002. PAD 상태에서 cmd 가 ARM 인 GND_CMD 를 받고 SRS-005 의 수락 조건을 만족하면 무장하고, cmd 가 DISARM 인 GND_CMD 를 받으면 무장을 해제하며, 두 경우 모두 PAD 에 머문다.\n[CH-SRS-015] SRS-015 (safety ALL test) 상위 SYS-006. PYRO_CMD 는 SRS-014 와 SRS-025 의 경우에만 내보내며 한 비행에서 한 번을 넘지 않는다.\n[CH-SRS-048] SRS-048 (interface ALL analysis) 상위 SYS-011. TELEMETRY 의 batt_v 는 mV 단위 정수로 보낸다.\n[CH-SRS-042] SRS-042 (interface ALL analysis) 상위 SYS-007. BARO_DATA 의 altitude_m 는 -500 m 부터 12000 m 까지 표현할 수 있어야 한다.\n\n작업: 근거 가운데 본문에 '상위 SYS-010.' 이 적힌 소프트웨어 요구사항(SRS)마다 그것을 구현하는 소프트웨어 기능을 하나씩 정의한다. 그런 SRS 가 없으면 functions 를 빈 목록으로 둔다.\n- name: 기능 이름(한국어 명사구)\n- req_ids: 이 기능이 구현하는 SRS ID 하나\n- inputs: 기능이 읽는 메시지 ID 목록, outputs: 기능이 내보내는 메시지 ID 목록. 근거 본문에 나온 메시지 ID 만 쓰고 없으면 빈 목록\n- evidence_chunks: 판단에 쓴 청크 ID 목록. req_ids 의 요구사항 청크를 반드시 포함하고 위 근거에 있는 ID 만 쓴다",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "functions"
+  ],
+  "properties": {
+   "functions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name",
+      "req_ids",
+      "inputs",
+      "outputs",
+      "evidence_chunks"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "req_ids": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      },
+      "inputs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "outputs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "evidence_chunks": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "schema_failures": [],
+ "response": {
+  "functions": [
+   {
+    "name": "배터리 데이터 주기 수신",
+    "req_ids": [
+     "SRS-045"
+    ],
+    "inputs": [
+     "BATT_DATA"
+    ],
+    "outputs": [],
+    "evidence_chunks": [
+     "CH-SRS-045"
+    ]
+   },
+   {
+    "name": "배터리 저전압 판정",
+    "req_ids": [
+     "SRS-030"
+    ],
+    "inputs": [],
+    "outputs": [],
+    "evidence_chunks": [
+     "CH-SRS-030"
+    ]
+   },
+   {
+    "name": "저전압 연속 표본 기반 SAFE 전이",
+    "req_ids": [
+     "SRS-029"
+    ],
+    "inputs": [
+     "BATT_DATA"
+    ],
+    "outputs": [],
+    "evidence_chunks": [
+     "CH-SRS-029"
+    ]
+   },
+   {
+    "name": "저전압 SAFE 진입 고장 이벤트 송신",
+    "req_ids": [
+     "SRS-031"
+    ],
+    "inputs": [],
+    "outputs": [
+     "FAULT_EVT"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-031",
+     "CH-SRS-029"
+    ]
+   }
+  ]
+ }
+}

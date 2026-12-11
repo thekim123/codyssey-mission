@@ -1,0 +1,1007 @@
+{
+ "functions": [
+  {
+   "id": "FN-001",
+   "call_id": "ARCH-FN-SYS-001",
+   "name": "상태 변경 알림 송출",
+   "req_ids": [
+    "SRS-001"
+   ],
+   "inputs": [],
+   "outputs": [
+    "STATE_EVT"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-STATE_EVT",
+    "CH-SRS-001"
+   ]
+  },
+  {
+   "id": "FN-003",
+   "call_id": "ARCH-FN-SYS-002",
+   "name": "PAD 상태 ARM/DISARM 명령 처리",
+   "req_ids": [
+    "SRS-003"
+   ],
+   "inputs": [
+    "GND_CMD",
+    "GNSS_DATA",
+    "BATT_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-GND_CMD",
+    "CH-SRS-003",
+    "CH-SRS-005"
+   ]
+  },
+  {
+   "id": "FN-004",
+   "call_id": "ARCH-FN-SYS-002",
+   "name": "PAD 외 상태 지상 명령 무시",
+   "req_ids": [
+    "SRS-004"
+   ],
+   "inputs": [
+    "GND_CMD"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-GND_CMD",
+    "CH-SRS-004"
+   ]
+  },
+  {
+   "id": "FN-005",
+   "call_id": "ARCH-FN-SYS-003",
+   "name": "ARM 수락 조건 판정",
+   "req_ids": [
+    "SRS-005"
+   ],
+   "inputs": [
+    "GNSS_DATA",
+    "BATT_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-BATT_DATA",
+    "CH-MSG-GNSS_DATA",
+    "CH-SRS-005"
+   ]
+  },
+  {
+   "id": "FN-006",
+   "call_id": "ARCH-FN-SYS-003",
+   "name": "ARM 거부 처리 및 고장 이벤트 발행",
+   "req_ids": [
+    "SRS-006"
+   ],
+   "inputs": [],
+   "outputs": [
+    "FAULT_EVT"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-005",
+    "CH-SRS-006"
+   ]
+  },
+  {
+   "id": "FN-007",
+   "call_id": "ARCH-FN-SYS-003",
+   "name": "미무장 상태 PAD 전이 차단",
+   "req_ids": [
+    "SRS-007"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-007"
+   ]
+  },
+  {
+   "id": "FN-008",
+   "call_id": "ARCH-FN-SYS-004",
+   "name": "PAD-BOOST 이륙 전이 판정",
+   "req_ids": [
+    "SRS-008"
+   ],
+   "inputs": [
+    "IMU_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-IMU_DATA",
+    "CH-SRS-007",
+    "CH-SRS-008"
+   ]
+  },
+  {
+   "id": "FN-009",
+   "call_id": "ARCH-FN-SYS-004",
+   "name": "이륙 감지 가속도 기준값 관리",
+   "req_ids": [
+    "SRS-009"
+   ],
+   "inputs": [
+    "IMU_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-IMU_DATA",
+    "CH-SRS-009"
+   ]
+  },
+  {
+   "id": "FN-010",
+   "call_id": "ARCH-FN-SYS-005",
+   "name": "BOOST 상태 연소 종료 감지 및 COAST 전이 판정 기능",
+   "req_ids": [
+    "SRS-010"
+   ],
+   "inputs": [
+    "IMU_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-IMU_DATA",
+    "CH-SENSOR-IMU",
+    "CH-SRS-010"
+   ]
+  },
+  {
+   "id": "FN-011",
+   "call_id": "ARCH-FN-SYS-006",
+   "name": "BOOST 전이 시각 기록",
+   "req_ids": [
+    "SRS-011"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-011",
+    "CH-SRS-013"
+   ]
+  },
+  {
+   "id": "FN-012",
+   "call_id": "ARCH-FN-SYS-006",
+   "name": "고도 연속 하강 기반 정점 전이 판정",
+   "req_ids": [
+    "SRS-012"
+   ],
+   "inputs": [
+    "BARO_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-012"
+   ]
+  },
+  {
+   "id": "FN-013",
+   "call_id": "ARCH-FN-SYS-006",
+   "name": "경과 시간 기반 정점 전이 판정",
+   "req_ids": [
+    "SRS-013"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-011",
+    "CH-SRS-013"
+   ]
+  },
+  {
+   "id": "FN-014",
+   "call_id": "ARCH-FN-SYS-006",
+   "name": "정점 전이 시 감속 낙하산 점화 명령 송신",
+   "req_ids": [
+    "SRS-014"
+   ],
+   "inputs": [],
+   "outputs": [
+    "PYRO_CMD"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-PYRO_CMD",
+    "CH-SRS-014"
+   ]
+  },
+  {
+   "id": "FN-015",
+   "call_id": "ARCH-FN-SYS-006",
+   "name": "점화 명령 송신 조건 및 횟수 제한",
+   "req_ids": [
+    "SRS-015"
+   ],
+   "inputs": [],
+   "outputs": [
+    "PYRO_CMD"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-PYRO_CMD",
+    "CH-SRS-014",
+    "CH-SRS-015"
+   ]
+  },
+  {
+   "id": "FN-016",
+   "call_id": "ARCH-FN-SYS-006",
+   "name": "정점 감지 지연 시간 관리",
+   "req_ids": [
+    "SRS-016"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-016"
+   ]
+  },
+  {
+   "id": "FN-017",
+   "call_id": "ARCH-FN-SYS-007",
+   "name": "정점 이후 하강 전이 판정",
+   "req_ids": [
+    "SRS-017"
+   ],
+   "inputs": [
+    "BARO_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-BARO_DATA",
+    "CH-SRS-017"
+   ]
+  },
+  {
+   "id": "FN-018",
+   "call_id": "ARCH-FN-SYS-007",
+   "name": "착지 감지 및 회수 전이 판정",
+   "req_ids": [
+    "SRS-018"
+   ],
+   "inputs": [
+    "BARO_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-BARO_DATA",
+    "CH-SRS-018"
+   ]
+  },
+  {
+   "id": "FN-019",
+   "call_id": "ARCH-FN-SYS-008",
+   "name": "마지막 GNSS 위치 보관",
+   "req_ids": [
+    "SRS-019"
+   ],
+   "inputs": [
+    "GNSS_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-019"
+   ]
+  },
+  {
+   "id": "FN-020",
+   "call_id": "ARCH-FN-SYS-008",
+   "name": "회수 비컨 주기 송신",
+   "req_ids": [
+    "SRS-020"
+   ],
+   "inputs": [],
+   "outputs": [
+    "BEACON"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-019",
+    "CH-SRS-020"
+   ]
+  },
+  {
+   "id": "FN-021",
+   "call_id": "ARCH-FN-SYS-008",
+   "name": "회수 전이 후 첫 비컨 송신 시간 보장",
+   "req_ids": [
+    "SRS-021"
+   ],
+   "inputs": [],
+   "outputs": [
+    "BEACON"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-021"
+   ]
+  },
+  {
+   "id": "FN-022",
+   "call_id": "ARCH-FN-SYS-009",
+   "name": "IMU 데이터 수신 지연 감시 및 SAFE 전이",
+   "req_ids": [
+    "SRS-022"
+   ],
+   "inputs": [
+    "IMU_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SENSOR-IMU",
+    "CH-SRS-022"
+   ]
+  },
+  {
+   "id": "FN-023",
+   "call_id": "ARCH-FN-SYS-009",
+   "name": "IMU 손실 고장 이벤트 보고",
+   "req_ids": [
+    "SRS-023"
+   ],
+   "inputs": [],
+   "outputs": [
+    "FAULT_EVT"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-022",
+    "CH-SRS-023"
+   ]
+  },
+  {
+   "id": "FN-024",
+   "call_id": "ARCH-FN-SYS-009",
+   "name": "입력 메시지 범위 검증 및 폐기",
+   "req_ids": [
+    "SRS-024"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-024"
+   ]
+  },
+  {
+   "id": "FN-026",
+   "call_id": "ARCH-FN-SYS-009",
+   "name": "SAFE 진입 고장 이벤트 송출 및 지상 명령 무시",
+   "req_ids": [
+    "SRS-026"
+   ],
+   "inputs": [
+    "GND_CMD"
+   ],
+   "outputs": [
+    "FAULT_EVT"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-026"
+   ]
+  },
+  {
+   "id": "FN-027",
+   "call_id": "ARCH-FN-SYS-009",
+   "name": "SAFE 상태 착지 시 RECOVERY 전이",
+   "req_ids": [
+    "SRS-027"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-027"
+   ]
+  },
+  {
+   "id": "FN-028",
+   "call_id": "ARCH-FN-SYS-009",
+   "name": "SAFE 전이 판단 시점 보장",
+   "req_ids": [
+    "SRS-028"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-028"
+   ]
+  },
+  {
+   "id": "FN-029",
+   "call_id": "ARCH-FN-SYS-010",
+   "name": "저전압 연속 표본 기반 SAFE 전이",
+   "req_ids": [
+    "SRS-029"
+   ],
+   "inputs": [
+    "BATT_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-029"
+   ]
+  },
+  {
+   "id": "FN-030",
+   "call_id": "ARCH-FN-SYS-010",
+   "name": "배터리 저전압 판정",
+   "req_ids": [
+    "SRS-030"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-030"
+   ]
+  },
+  {
+   "id": "FN-031",
+   "call_id": "ARCH-FN-SYS-010",
+   "name": "저전압 SAFE 진입 고장 이벤트 송신",
+   "req_ids": [
+    "SRS-031"
+   ],
+   "inputs": [],
+   "outputs": [
+    "FAULT_EVT"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-029",
+    "CH-SRS-031"
+   ]
+  },
+  {
+   "id": "FN-032",
+   "call_id": "ARCH-FN-SYS-011",
+   "name": "주기적 텔레메트리 송신 기능",
+   "req_ids": [
+    "SRS-032"
+   ],
+   "inputs": [
+    "BATT_DATA"
+   ],
+   "outputs": [
+    "TELEMETRY"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-BATT_DATA",
+    "CH-SRS-032"
+   ]
+  },
+  {
+   "id": "FN-033",
+   "call_id": "ARCH-FN-SYS-011",
+   "name": "텔레메트리 송신 주기 편차 관리 기능",
+   "req_ids": [
+    "SRS-033"
+   ],
+   "inputs": [],
+   "outputs": [
+    "TELEMETRY"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-033"
+   ]
+  },
+  {
+   "id": "FN-034",
+   "call_id": "ARCH-FN-SYS-011",
+   "name": "SAFE 상태 텔레메트리 및 상태 이벤트 송신 유지 기능",
+   "req_ids": [
+    "SRS-034"
+   ],
+   "inputs": [],
+   "outputs": [
+    "TELEMETRY",
+    "STATE_EVT"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-034"
+   ]
+  },
+  {
+   "id": "FN-035",
+   "call_id": "ARCH-FN-SYS-012",
+   "name": "동일 시각 입력 메시지 순서 보존 처리",
+   "req_ids": [
+    "SRS-035"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-035"
+   ]
+  },
+  {
+   "id": "FN-036",
+   "call_id": "ARCH-FN-SYS-012",
+   "name": "입력 처리 중 파일·네트워크 접근 금지",
+   "req_ids": [
+    "SRS-036"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-036"
+   ]
+  },
+  {
+   "id": "FN-037",
+   "call_id": "ARCH-FN-SYS-012",
+   "name": "프레임 내 입력 메시지 처리 시간 보장",
+   "req_ids": [
+    "SRS-037"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-CPU-OBC",
+    "CH-SRS-037"
+   ]
+  },
+  {
+   "id": "FN-038",
+   "call_id": "ARCH-FN-SYS-012",
+   "name": "메시지 종류별 최근 표본 64개 보관 제한",
+   "req_ids": [
+    "SRS-038"
+   ],
+   "inputs": [],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-038"
+   ]
+  },
+  {
+   "id": "FN-039",
+   "call_id": "ARCH-FN-SYS-004",
+   "name": "IMU_DATA 주기 수신",
+   "req_ids": [
+    "SRS-039"
+   ],
+   "inputs": [
+    "IMU_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-IMU_DATA",
+    "CH-SENSOR-IMU",
+    "CH-SRS-039"
+   ]
+  },
+  {
+   "id": "FN-040",
+   "call_id": "ARCH-FN-SYS-004",
+   "name": "IMU_DATA accel_z 단위 변환 수신",
+   "req_ids": [
+    "SRS-040"
+   ],
+   "inputs": [
+    "IMU_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-IMU_DATA",
+    "CH-SRS-040"
+   ]
+  },
+  {
+   "id": "FN-041",
+   "call_id": "ARCH-FN-SYS-006",
+   "name": "기압 데이터 수신 인터페이스",
+   "req_ids": [
+    "SRS-041"
+   ],
+   "inputs": [
+    "BARO_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-041"
+   ]
+  },
+  {
+   "id": "FN-042",
+   "call_id": "ARCH-FN-SYS-007",
+   "name": "기압 고도 표현 범위 처리",
+   "req_ids": [
+    "SRS-042"
+   ],
+   "inputs": [
+    "BARO_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-BARO_DATA",
+    "CH-SRS-042"
+   ]
+  },
+  {
+   "id": "FN-044",
+   "call_id": "ARCH-FN-SYS-003",
+   "name": "GNSS 위치 유효성 판정",
+   "req_ids": [
+    "SRS-044"
+   ],
+   "inputs": [
+    "GNSS_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-GNSS_DATA",
+    "CH-SRS-005",
+    "CH-SRS-044"
+   ]
+  },
+  {
+   "id": "FN-045",
+   "call_id": "ARCH-FN-SYS-010",
+   "name": "배터리 데이터 주기 수신",
+   "req_ids": [
+    "SRS-045"
+   ],
+   "inputs": [
+    "BATT_DATA"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-SRS-045"
+   ]
+  },
+  {
+   "id": "FN-046",
+   "call_id": "ARCH-FN-SYS-002",
+   "name": "지상 명령 GND_CMD 수신 인터페이스",
+   "req_ids": [
+    "SRS-046"
+   ],
+   "inputs": [
+    "GND_CMD"
+   ],
+   "outputs": [],
+   "evidence_chunks": [
+    "CH-MSG-GND_CMD",
+    "CH-SRS-046"
+   ]
+  },
+  {
+   "id": "FN-047",
+   "call_id": "ARCH-FN-SYS-006",
+   "name": "감속 낙하산 점화 명령 인터페이스",
+   "req_ids": [
+    "SRS-047"
+   ],
+   "inputs": [],
+   "outputs": [
+    "PYRO_CMD"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-PYRO_CMD",
+    "CH-SRS-047"
+   ]
+  },
+  {
+   "id": "FN-048",
+   "call_id": "ARCH-FN-SYS-011",
+   "name": "텔레메트리 배터리 전압 mV 정수 변환 기능",
+   "req_ids": [
+    "SRS-048"
+   ],
+   "inputs": [
+    "BATT_DATA"
+   ],
+   "outputs": [
+    "TELEMETRY"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-BATT_DATA",
+    "CH-SRS-048"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "LC-01",
+   "call_id": "ARCH-LC",
+   "name": "비행 상태 판정",
+   "function_ids": [
+    "FN-001",
+    "FN-003",
+    "FN-004",
+    "FN-005",
+    "FN-006",
+    "FN-007",
+    "FN-008",
+    "FN-009",
+    "FN-010",
+    "FN-011",
+    "FN-012",
+    "FN-013",
+    "FN-016",
+    "FN-017",
+    "FN-018",
+    "FN-027",
+    "FN-028"
+   ],
+   "req_ids": [
+    "SRS-001",
+    "SRS-003",
+    "SRS-004",
+    "SRS-005",
+    "SRS-006",
+    "SRS-007",
+    "SRS-008",
+    "SRS-009",
+    "SRS-010",
+    "SRS-011",
+    "SRS-012",
+    "SRS-013",
+    "SRS-016",
+    "SRS-017",
+    "SRS-018",
+    "SRS-027",
+    "SRS-028"
+   ],
+   "message_ids": [
+    "BARO_DATA",
+    "BATT_DATA",
+    "FAULT_EVT",
+    "GND_CMD",
+    "GNSS_DATA",
+    "IMU_DATA",
+    "STATE_EVT"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-BARO_DATA",
+    "CH-MSG-BATT_DATA",
+    "CH-MSG-FAULT_EVT",
+    "CH-MSG-GND_CMD",
+    "CH-MSG-GNSS_DATA",
+    "CH-MSG-IMU_DATA",
+    "CH-MSG-STATE_EVT",
+    "CH-SENSOR-IMU",
+    "CH-SRS-001",
+    "CH-SRS-003",
+    "CH-SRS-004",
+    "CH-SRS-005",
+    "CH-SRS-006",
+    "CH-SRS-007",
+    "CH-SRS-008",
+    "CH-SRS-009",
+    "CH-SRS-010",
+    "CH-SRS-011",
+    "CH-SRS-012",
+    "CH-SRS-013",
+    "CH-SRS-016",
+    "CH-SRS-017",
+    "CH-SRS-018",
+    "CH-SRS-027",
+    "CH-SRS-028"
+   ]
+  },
+  {
+   "id": "LC-02",
+   "call_id": "ARCH-LC",
+   "name": "점화 구동 명령",
+   "function_ids": [
+    "FN-014",
+    "FN-015",
+    "FN-047"
+   ],
+   "req_ids": [
+    "SRS-014",
+    "SRS-015",
+    "SRS-047"
+   ],
+   "message_ids": [
+    "PYRO_CMD"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-PYRO_CMD",
+    "CH-SRS-014",
+    "CH-SRS-015",
+    "CH-SRS-047"
+   ]
+  },
+  {
+   "id": "LC-03",
+   "call_id": "ARCH-LC",
+   "name": "원격 측정 및 회수 비컨",
+   "function_ids": [
+    "FN-019",
+    "FN-020",
+    "FN-021",
+    "FN-032",
+    "FN-033",
+    "FN-034",
+    "FN-048"
+   ],
+   "req_ids": [
+    "SRS-019",
+    "SRS-020",
+    "SRS-021",
+    "SRS-032",
+    "SRS-033",
+    "SRS-034",
+    "SRS-048"
+   ],
+   "message_ids": [
+    "BATT_DATA",
+    "BEACON",
+    "GNSS_DATA",
+    "STATE_EVT",
+    "TELEMETRY"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-BATT_DATA",
+    "CH-MSG-BEACON",
+    "CH-MSG-GNSS_DATA",
+    "CH-MSG-STATE_EVT",
+    "CH-MSG-TELEMETRY",
+    "CH-SRS-019",
+    "CH-SRS-020",
+    "CH-SRS-021",
+    "CH-SRS-032",
+    "CH-SRS-033",
+    "CH-SRS-034",
+    "CH-SRS-048"
+   ]
+  },
+  {
+   "id": "LC-04",
+   "call_id": "ARCH-LC",
+   "name": "이상 감시 및 SAFE 처리",
+   "function_ids": [
+    "FN-022",
+    "FN-023",
+    "FN-026",
+    "FN-029",
+    "FN-030",
+    "FN-031"
+   ],
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026",
+    "SRS-029",
+    "SRS-030",
+    "SRS-031"
+   ],
+   "message_ids": [
+    "BATT_DATA",
+    "FAULT_EVT",
+    "GND_CMD",
+    "IMU_DATA"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-BATT_DATA",
+    "CH-MSG-FAULT_EVT",
+    "CH-MSG-GND_CMD",
+    "CH-MSG-IMU_DATA",
+    "CH-SENSOR-IMU",
+    "CH-SRS-022",
+    "CH-SRS-023",
+    "CH-SRS-026",
+    "CH-SRS-029",
+    "CH-SRS-030",
+    "CH-SRS-031"
+   ]
+  },
+  {
+   "id": "LC-05",
+   "call_id": "ARCH-LC",
+   "name": "센서 및 명령 입력 처리",
+   "function_ids": [
+    "FN-024",
+    "FN-035",
+    "FN-036",
+    "FN-037",
+    "FN-038",
+    "FN-039",
+    "FN-040",
+    "FN-041",
+    "FN-042",
+    "FN-044",
+    "FN-045",
+    "FN-046"
+   ],
+   "req_ids": [
+    "SRS-024",
+    "SRS-035",
+    "SRS-036",
+    "SRS-037",
+    "SRS-038",
+    "SRS-039",
+    "SRS-040",
+    "SRS-041",
+    "SRS-042",
+    "SRS-044",
+    "SRS-045",
+    "SRS-046"
+   ],
+   "message_ids": [
+    "BARO_DATA",
+    "BATT_DATA",
+    "GND_CMD",
+    "GNSS_DATA",
+    "IMU_DATA"
+   ],
+   "evidence_chunks": [
+    "CH-CPU-OBC",
+    "CH-MSG-BARO_DATA",
+    "CH-MSG-BATT_DATA",
+    "CH-MSG-GND_CMD",
+    "CH-MSG-GNSS_DATA",
+    "CH-MSG-IMU_DATA",
+    "CH-SENSOR-IMU",
+    "CH-SRS-005",
+    "CH-SRS-024",
+    "CH-SRS-035",
+    "CH-SRS-036",
+    "CH-SRS-037",
+    "CH-SRS-038",
+    "CH-SRS-039",
+    "CH-SRS-040",
+    "CH-SRS-041",
+    "CH-SRS-042",
+    "CH-SRS-044",
+    "CH-SRS-045",
+    "CH-SRS-046"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "LC-01",
+   "to": "LC-03",
+   "message_id": "STATE_EVT"
+  },
+  {
+   "from": "LC-05",
+   "to": "LC-01",
+   "message_id": "BARO_DATA"
+  },
+  {
+   "from": "LC-05",
+   "to": "LC-01",
+   "message_id": "BATT_DATA"
+  },
+  {
+   "from": "LC-05",
+   "to": "LC-01",
+   "message_id": "GND_CMD"
+  },
+  {
+   "from": "LC-05",
+   "to": "LC-01",
+   "message_id": "GNSS_DATA"
+  },
+  {
+   "from": "LC-05",
+   "to": "LC-01",
+   "message_id": "IMU_DATA"
+  },
+  {
+   "from": "LC-05",
+   "to": "LC-03",
+   "message_id": "BATT_DATA"
+  },
+  {
+   "from": "LC-05",
+   "to": "LC-03",
+   "message_id": "GNSS_DATA"
+  },
+  {
+   "from": "LC-05",
+   "to": "LC-04",
+   "message_id": "BATT_DATA"
+  },
+  {
+   "from": "LC-05",
+   "to": "LC-04",
+   "message_id": "GND_CMD"
+  },
+  {
+   "from": "LC-05",
+   "to": "LC-04",
+   "message_id": "IMU_DATA"
+  }
+ ]
+}

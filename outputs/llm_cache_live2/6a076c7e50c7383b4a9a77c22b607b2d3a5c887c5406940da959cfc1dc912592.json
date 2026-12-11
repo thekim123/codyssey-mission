@@ -1,0 +1,113 @@
+{
+ "prompt_sha256": "6a076c7e50c7383b4a9a77c22b607b2d3a5c887c5406940da959cfc1dc912592",
+ "call_id": "ARCH-FN-SYS-007",
+ "model": "claude-opus-5-5",
+ "params": {
+  "effort": "low",
+  "structured_output": "json_schema"
+ },
+ "system": "너는 항공전자 소프트웨어 아키텍트를 돕는다. 주어진 근거 청크에 적힌 내용만 사용하고, 근거에 없는 요구사항 ID, 청크 ID, 메시지 ID 를 만들지 않는다. 응답은 지정된 JSON 스키마만 따른다.",
+ "prompt": "주제(시스템 요구사항): SYS-007 (DESCENT) 상위 CON-007. 비행 제어기는 기압 고도로 하강과 착지를 감지해야 한다.\n\n근거 청크(줄마다 [청크 ID] 본문):\n[CH-SRS-017] SRS-017 (state APOGEE test) 상위 SYS-007. APOGEE 로 전이한 뒤 처음 받은 BARO_DATA 에서 DESCENT 로 전이한다.\n[CH-SRS-042] SRS-042 (interface ALL analysis) 상위 SYS-007. BARO_DATA 의 altitude_m 는 -500 m 부터 12000 m 까지 표현할 수 있어야 한다.\n[CH-SRS-018] SRS-018 (state DESCENT test) 상위 SYS-007. DESCENT 상태에서 altitude_m 가 직전 BARO_DATA 표본과 0.1 m 이하로 차이 나는 BARO_DATA 표본이 연속 50개 들어오면 쉰째 표본에서 RECOVERY 로 전이한다.\n[CH-MSG-BARO_DATA] 메시지 BARO_DATA: 기압계 측정값. altitude_m 은 해수면 기준 기압 고도. 생산자 BARO, 소비자 OBC, 주기 40 ms. 필드 altitude_m (float, 단위 m, 범위 0 부터 5000 까지); pressure_pa (float, 단위 Pa, 범위 10000 부터 110000 까지)\n[CH-SENSOR-BARO] 센서 BARO: 기압계. 주기 40 ms, 출력 메시지 BARO_DATA\n[CH-SRS-016] SRS-016 (performance APOGEE analysis) 상위 SYS-006. 정점 감지는 실제 최고 고도 표본을 받은 뒤 300 ms 안에 이루어져야 한다.\n[CH-SRS-022] SRS-022 (state ALL test) 상위 SYS-009. BOOST, COAST, APOGEE, DESCENT 상태에서 마지막 IMU_DATA 를 받은 시각보다 200 ms 를 넘겨 지난 메시지를 받으면 그 메시지에서 SAFE 로 전이한다.\n[CH-SRS-036] SRS-036 (function ALL inspection) 상위 SYS-012. 비행 제어 코드는 입력 메시지를 처리하는 동안 파일이나 네트워크에 접근하지 않는다.\n[CH-SRS-027] SRS-027 (state SAFE test) 상위 SYS-009. SAFE 상태에서 SRS-018 과 같은 착지 조건이 성립하면 RECOVERY 로 전이한다.\n[CH-SRS-019] SRS-019 (function ALL test) 상위 SYS-008. 마지막으로 받은 GNSS_DATA 의 lat_deg 와 lon_deg 를 보관한다.\n[CH-CPU-OBC] 프로세서 OBC: 비행 컴퓨터. 입력 메시지를 프레임 단위로 처리. 프레임 주기 20 ms\n[CH-SRS-005] SRS-005 (function PAD test) 상위 SYS-003. ARM 은 마지막으로 받은 GNSS_DATA 의 fix 가 3 이고 마지막으로 받은 BATT_DATA 의 voltage_v 가 7.0 V 이상일 때만 수락한다.\n\n작업: 근거 가운데 본문에 '상위 SYS-007.' 이 적힌 소프트웨어 요구사항(SRS)마다 그것을 구현하는 소프트웨어 기능을 하나씩 정의한다. 그런 SRS 가 없으면 functions 를 빈 목록으로 둔다.\n- name: 기능 이름(한국어 명사구)\n- req_ids: 이 기능이 구현하는 SRS ID 하나\n- inputs: 기능이 읽는 메시지 ID 목록, outputs: 기능이 내보내는 메시지 ID 목록. 근거 본문에 나온 메시지 ID 만 쓰고 없으면 빈 목록\n- evidence_chunks: 판단에 쓴 청크 ID 목록. req_ids 의 요구사항 청크를 반드시 포함하고 위 근거에 있는 ID 만 쓴다",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "functions"
+  ],
+  "properties": {
+   "functions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name",
+      "req_ids",
+      "inputs",
+      "outputs",
+      "evidence_chunks"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "req_ids": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      },
+      "inputs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "outputs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "evidence_chunks": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "schema_failures": [],
+ "response": {
+  "functions": [
+   {
+    "name": "정점 후 하강 전이 판정",
+    "req_ids": [
+     "SRS-017"
+    ],
+    "inputs": [
+     "BARO_DATA"
+    ],
+    "outputs": [],
+    "evidence_chunks": [
+     "CH-SRS-017",
+     "CH-MSG-BARO_DATA"
+    ]
+   },
+   {
+    "name": "기압 고도 값 표현 처리",
+    "req_ids": [
+     "SRS-042"
+    ],
+    "inputs": [
+     "BARO_DATA"
+    ],
+    "outputs": [],
+    "evidence_chunks": [
+     "CH-SRS-042",
+     "CH-MSG-BARO_DATA"
+    ]
+   },
+   {
+    "name": "하강 중 착지 감지 및 회수 전이 판정",
+    "req_ids": [
+     "SRS-018"
+    ],
+    "inputs": [
+     "BARO_DATA"
+    ],
+    "outputs": [],
+    "evidence_chunks": [
+     "CH-SRS-018",
+     "CH-MSG-BARO_DATA",
+     "CH-SENSOR-BARO"
+    ]
+   }
+  ]
+ }
+}

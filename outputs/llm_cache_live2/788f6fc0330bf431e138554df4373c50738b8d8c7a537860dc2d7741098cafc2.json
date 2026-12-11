@@ -1,0 +1,129 @@
+{
+ "prompt_sha256": "788f6fc0330bf431e138554df4373c50738b8d8c7a537860dc2d7741098cafc2",
+ "call_id": "ARCH-FN-SYS-011",
+ "model": "claude-opus-5-5",
+ "params": {
+  "effort": "low",
+  "structured_output": "json_schema"
+ },
+ "system": "너는 항공전자 소프트웨어 아키텍트를 돕는다. 주어진 근거 청크에 적힌 내용만 사용하고, 근거에 없는 요구사항 ID, 청크 ID, 메시지 ID 를 만들지 않는다. 응답은 지정된 JSON 스키마만 따른다.",
+ "prompt": "주제(시스템 요구사항): SYS-011 (ALL) 상위 CON-010. 비행 제어기는 비행 상태와 고도와 배터리 전압을 담은 텔레메트리를 주기적으로 송신해야 한다.\n\n근거 청크(줄마다 [청크 ID] 본문):\n[CH-SENSOR-BATT] 센서 BATT: 배터리 전압 감시기. 주기 100 ms, 출력 메시지 BATT_DATA\n[CH-SRS-030] SRS-030 (safety ALL test) 상위 SYS-010. 배터리 저전압 판정 기준은 voltage_v 6.8 V 미만으로 한다.\n[CH-MSG-BATT_DATA] 메시지 BATT_DATA: 배터리 전압 감시기 측정값. 생산자 BATT, 소비자 OBC, 주기 100 ms. 필드 voltage_v (float, 단위 V, 범위 0 부터 12 까지)\n[CH-SRS-034] SRS-034 (function SAFE analysis) 상위 SYS-011. SAFE 상태에서도 TELEMETRY 와 STATE_EVT 송신을 멈추지 않는다.\n[CH-SRS-048] SRS-048 (interface ALL analysis) 상위 SYS-011. TELEMETRY 의 batt_v 는 mV 단위 정수로 보낸다.\n[CH-SRS-032] SRS-032 (function ALL test) 상위 SYS-011. TELEMETRY 를 100 ms 마다 내보내며 state, altitude_m, batt_v 를 담는다.\n[CH-SRS-033] SRS-033 (performance ALL test) 상위 SYS-011. TELEMETRY 사이 간격은 100 ms 에서 20 ms 넘게 벗어나지 않아야 한다.\n[CH-SRS-019] SRS-019 (function ALL test) 상위 SYS-008. 마지막으로 받은 GNSS_DATA 의 lat_deg 와 lon_deg 를 보관한다.\n[CH-SRS-005] SRS-005 (function PAD test) 상위 SYS-003. ARM 은 마지막으로 받은 GNSS_DATA 의 fix 가 3 이고 마지막으로 받은 BATT_DATA 의 voltage_v 가 7.0 V 이상일 때만 수락한다.\n[CH-SRS-020] SRS-020 (function RECOVERY test) 상위 SYS-008. RECOVERY 상태에서는 SRS-019 가 보관한 위치를 담은 BEACON 을 1000 ms 마다 내보낸다.\n[CH-SRS-015] SRS-015 (safety ALL test) 상위 SYS-006. PYRO_CMD 는 SRS-014 와 SRS-025 의 경우에만 내보내며 한 비행에서 한 번을 넘지 않는다.\n[CH-SRS-002] SRS-002 (function ALL test) 상위 SYS-001. 연속 N개 조건은 그 조건이 가리키는 메시지 종류의 표본만 센다. 사이에 다른 종류의 메시지가 들어와도 개수를 유지하고, 조건을 만족하지 않는 같은 종류의 표본이 들어오면 0 으로 되돌리며, 상태가 바뀌면 0 에서 다시 센다. 직전 표본은 상태와 관계없이 바로 앞에 받은 같은 종류의 메시지이다.\n\n작업: 근거 가운데 본문에 '상위 SYS-011.' 이 적힌 소프트웨어 요구사항(SRS)마다 그것을 구현하는 소프트웨어 기능을 하나씩 정의한다. 그런 SRS 가 없으면 functions 를 빈 목록으로 둔다.\n- name: 기능 이름(한국어 명사구)\n- req_ids: 이 기능이 구현하는 SRS ID 하나\n- inputs: 기능이 읽는 메시지 ID 목록, outputs: 기능이 내보내는 메시지 ID 목록. 근거 본문에 나온 메시지 ID 만 쓰고 없으면 빈 목록\n- evidence_chunks: 판단에 쓴 청크 ID 목록. req_ids 의 요구사항 청크를 반드시 포함하고 위 근거에 있는 ID 만 쓴다",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "functions"
+  ],
+  "properties": {
+   "functions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name",
+      "req_ids",
+      "inputs",
+      "outputs",
+      "evidence_chunks"
+     ],
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "req_ids": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      },
+      "inputs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "outputs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "evidence_chunks": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "schema_failures": [],
+ "response": {
+  "functions": [
+   {
+    "name": "주기 텔레메트리 송신",
+    "req_ids": [
+     "SRS-032"
+    ],
+    "inputs": [
+     "BATT_DATA"
+    ],
+    "outputs": [
+     "TELEMETRY"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-032",
+     "CH-MSG-BATT_DATA"
+    ]
+   },
+   {
+    "name": "텔레메트리 송신 주기 지터 관리",
+    "req_ids": [
+     "SRS-033"
+    ],
+    "inputs": [],
+    "outputs": [
+     "TELEMETRY"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-033"
+    ]
+   },
+   {
+    "name": "SAFE 상태 텔레메트리 및 상태 이벤트 송신 유지",
+    "req_ids": [
+     "SRS-034"
+    ],
+    "inputs": [],
+    "outputs": [
+     "TELEMETRY",
+     "STATE_EVT"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-034"
+    ]
+   },
+   {
+    "name": "텔레메트리 배터리 전압 mV 정수 변환",
+    "req_ids": [
+     "SRS-048"
+    ],
+    "inputs": [
+     "BATT_DATA"
+    ],
+    "outputs": [
+     "TELEMETRY"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-048",
+     "CH-MSG-BATT_DATA"
+    ]
+   }
+  ]
+ }
+}

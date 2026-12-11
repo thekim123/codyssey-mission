@@ -1,0 +1,242 @@
+{
+ "prompt_sha256": "39c9f9e98afec31fed1b0eef77d20d5817dd4ed9c791cfada016e7e4f3ad46ac",
+ "call_id": "ARCH-LC",
+ "model": "claude-opus-5-5",
+ "params": {
+  "effort": "low",
+  "structured_output": "json_schema"
+ },
+ "system": "너는 항공전자 소프트웨어 아키텍트를 돕는다. 주어진 근거 청크에 적힌 내용만 사용하고, 근거에 없는 요구사항 ID, 청크 ID, 메시지 ID 를 만들지 않는다. 응답은 지정된 JSON 스키마만 따른다.",
+ "prompt": "기능 목록(ID | 이름 | 요구사항 | 입력 | 출력):\nFN-001 | 상태 변경 알림 송출 기능 | 요구사항 SRS-001 | 입력 없음 | 출력 STATE_EVT\nFN-003 | PAD 상태 무장/무장 해제 명령 처리 | 요구사항 SRS-003 | 입력 GND_CMD, GNSS_DATA, BATT_DATA | 출력 없음\nFN-004 | PAD 외 상태 지상 명령 무시 | 요구사항 SRS-004 | 입력 GND_CMD | 출력 없음\nFN-005 | ARM 수락 조건 판정 기능 | 요구사항 SRS-005 | 입력 GNSS_DATA, BATT_DATA | 출력 없음\nFN-006 | ARM 거부 고장 이벤트 발행 기능 | 요구사항 SRS-006 | 입력 없음 | 출력 FAULT_EVT\nFN-007 | 미무장 상태 PAD 전이 차단 기능 | 요구사항 SRS-007 | 입력 없음 | 출력 없음\nFN-008 | PAD에서 BOOST로 상태 전이 판정 | 요구사항 SRS-008 | 입력 IMU_DATA | 출력 없음\nFN-009 | 이륙 감지 가속도 기준값 적용 | 요구사항 SRS-009 | 입력 IMU_DATA | 출력 없음\nFN-010 | BOOST 상태 연소 종료 감지 및 COAST 전이 기능 | 요구사항 SRS-010 | 입력 IMU_DATA | 출력 없음\nFN-011 | BOOST 전이 시각 기록 | 요구사항 SRS-011 | 입력 없음 | 출력 없음\nFN-012 | 고도 하강 기반 정점 전이 판단 | 요구사항 SRS-012 | 입력 BARO_DATA | 출력 없음\nFN-013 | 시간 초과 기반 정점 전이 판단 | 요구사항 SRS-013 | 입력 없음 | 출력 없음\nFN-014 | 정점 전이 시 감속 낙하산 점화 명령 발행 | 요구사항 SRS-014 | 입력 없음 | 출력 PYRO_CMD\nFN-015 | 점화 명령 발행 제한 | 요구사항 SRS-015 | 입력 없음 | 출력 PYRO_CMD\nFN-016 | 정점 감지 지연 관리 | 요구사항 SRS-016 | 입력 없음 | 출력 없음\nFN-017 | 정점 후 하강 전이 판정 | 요구사항 SRS-017 | 입력 BARO_DATA | 출력 없음\nFN-018 | 하강 중 착지 감지 및 회수 전이 판정 | 요구사항 SRS-018 | 입력 BARO_DATA | 출력 없음\nFN-019 | 마지막 GNSS 위치 보관 기능 | 요구사항 SRS-019 | 입력 GNSS_DATA | 출력 없음\nFN-020 | 회수 비컨 주기 송신 기능 | 요구사항 SRS-020 | 입력 없음 | 출력 BEACON\nFN-021 | 회수 전이 후 첫 비컨 송신 기능 | 요구사항 SRS-021 | 입력 없음 | 출력 BEACON\nFN-022 | IMU 데이터 두절 감시 및 SAFE 전이 | 요구사항 SRS-022 | 입력 IMU_DATA | 출력 없음\nFN-023 | IMU 두절 고장 이벤트 보고 | 요구사항 SRS-023 | 입력 없음 | 출력 FAULT_EVT\nFN-024 | 입력 메시지 범위 검증 | 요구사항 SRS-024 | 입력 없음 | 출력 없음\nFN-026 | SAFE 진입 고장 통보 및 지상 명령 차단 | 요구사항 SRS-026 | 입력 GND_CMD | 출력 FAULT_EVT\nFN-027 | SAFE 상태 착지 시 RECOVERY 전이 | 요구사항 SRS-027 | 입력 없음 | 출력 없음\nFN-028 | SAFE 전이 판단 시점 보장 | 요구사항 SRS-028 | 입력 없음 | 출력 없음\nFN-029 | 저전압 연속 표본 기반 SAFE 전이 | 요구사항 SRS-029 | 입력 BATT_DATA | 출력 없음\nFN-030 | 배터리 저전압 판정 | 요구사항 SRS-030 | 입력 없음 | 출력 없음\nFN-031 | 저전압 SAFE 진입 고장 이벤트 송출 | 요구사항 SRS-031 | 입력 없음 | 출력 FAULT_EVT\nFN-032 | 주기 텔레메트리 송신 | 요구사항 SRS-032 | 입력 BATT_DATA | 출력 TELEMETRY\nFN-033 | 텔레메트리 송신 주기 지터 관리 | 요구사항 SRS-033 | 입력 없음 | 출력 TELEMETRY\nFN-034 | SAFE 상태 텔레메트리 및 상태 이벤트 송신 유지 | 요구사항 SRS-034 | 입력 없음 | 출력 TELEMETRY, STATE_EVT\nFN-035 | 동일 시각 입력 메시지 순차 처리 | 요구사항 SRS-035 | 입력 없음 | 출력 없음\nFN-036 | 메시지 처리 중 파일·네트워크 접근 차단 | 요구사항 SRS-036 | 입력 없음 | 출력 없음\nFN-037 | 프레임 주기 내 입력 메시지 처리 | 요구사항 SRS-037 | 입력 없음 | 출력 없음\nFN-038 | 메시지 종류별 최근 표본 보관 제한 | 요구사항 SRS-038 | 입력 없음 | 출력 없음\nFN-039 | IMU_DATA 주기 수신 | 요구사항 SRS-039 | 입력 IMU_DATA | 출력 없음\nFN-040 | accel_z 단위 해석 | 요구사항 SRS-040 | 입력 IMU_DATA | 출력 없음\nFN-041 | 기압 데이터 수신 인터페이스 | 요구사항 SRS-041 | 입력 BARO_DATA | 출력 없음\nFN-042 | 기압 고도 값 표현 처리 | 요구사항 SRS-042 | 입력 BARO_DATA | 출력 없음\nFN-044 | GNSS 위치 유효성 판정 기능 | 요구사항 SRS-044 | 입력 GNSS_DATA | 출력 없음\nFN-045 | 배터리 데이터 주기 수신 | 요구사항 SRS-045 | 입력 BATT_DATA | 출력 없음\nFN-046 | 지상 명령 수신 인터페이스 | 요구사항 SRS-046 | 입력 GND_CMD | 출력 없음\nFN-047 | 점화 장치 명령 인터페이스 | 요구사항 SRS-047 | 입력 없음 | 출력 PYRO_CMD\nFN-048 | 텔레메트리 배터리 전압 mV 정수 변환 | 요구사항 SRS-048 | 입력 BATT_DATA | 출력 TELEMETRY\n\n근거 청크(줄마다 [청크 ID] 본문):\n[CH-MSG-BARO_DATA] 메시지 BARO_DATA: 기압계 측정값. altitude_m 은 해수면 기준 기압 고도. 생산자 BARO, 소비자 OBC, 주기 40 ms. 필드 altitude_m (float, 단위 m, 범위 0 부터 5000 까지); pressure_pa (float, 단위 Pa, 범위 10000 부터 110000 까지)\n[CH-MSG-BATT_DATA] 메시지 BATT_DATA: 배터리 전압 감시기 측정값. 생산자 BATT, 소비자 OBC, 주기 100 ms. 필드 voltage_v (float, 단위 V, 범위 0 부터 12 까지)\n[CH-MSG-BEACON] 메시지 BEACON: 회수용 위치 신호. 생산자 OBC, 소비자 RADIO, 주기 1000 ms. 필드 lat_deg (float, 단위 deg, 범위 -90 부터 90 까지); lon_deg (float, 단위 deg, 범위 -180 부터 180 까지)\n[CH-MSG-FAULT_EVT] 메시지 FAULT_EVT: 고장 알림. 주기 없음(period_ms 0). 생산자 OBC, 소비자 RADIO, 주기 없음. 필드 code (str, 단위 enum, 범위 IMU_LOST, LOW_BATT, ARM_REJECTED); state (str, 단위 enum, 범위 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE)\n[CH-MSG-GND_CMD] 메시지 GND_CMD: 지상국 명령. 주기 없음(period_ms 0). 생산자 GROUND, 소비자 OBC, 주기 없음. 필드 cmd (str, 단위 enum, 범위 ARM, DISARM)\n[CH-MSG-GNSS_DATA] 메시지 GNSS_DATA: 위성항법 수신기 측정값. fix 는 0(없음), 2(2차원), 3(3차원). 생산자 GNSS, 소비자 OBC, 주기 200 ms. 필드 lat_deg (float, 단위 deg, 범위 -90 부터 90 까지); lon_deg (float, 단위 deg, 범위 -180 부터 180 까지); alt_m (float, 단위 m, 범위 -500 부터 20000 까지); fix (int, 단위 enum, 범위 0 부터 3 까지)\n[CH-MSG-IMU_DATA] 메시지 IMU_DATA: 관성 센서 측정값. accel_z 는 중력을 뺀 기체 축 방향 가속도. 생산자 IMU, 소비자 OBC, 주기 20 ms. 필드 accel_z (float, 단위 m/s^2, 범위 -160 부터 160 까지); seq (int, 단위 count, 범위 0 부터 65535 까지)\n[CH-MSG-PYRO_CMD] 메시지 PYRO_CMD: 점화 장치 작동 명령. 주기 없음(period_ms 0). 생산자 OBC, 소비자 PYRO, 주기 없음. 필드 channel (str, 단위 enum, 범위 DROGUE); duration_ms (int, 단위 ms, 범위 0 부터 2000 까지)\n[CH-MSG-STATE_EVT] 메시지 STATE_EVT: 상태 변경 알림. 주기 없음(period_ms 0). 생산자 OBC, 소비자 RADIO, 주기 없음. 필드 from_state (str, 단위 enum, 범위 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE); to_state (str, 단위 enum, 범위 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE)\n[CH-MSG-TELEMETRY] 메시지 TELEMETRY: 지상으로 보내는 주기 상태 보고. 생산자 OBC, 소비자 RADIO, 주기 100 ms. 필드 state (str, 단위 enum, 범위 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE); altitude_m (float, 단위 m, 범위 0 부터 5000 까지); batt_v (float, 단위 V, 범위 0 부터 12 까지)\n\n작업: 기능을 논리 구성요소로 묶고 구성요소 사이의 메시지 연결을 정한다.\n- 모든 기능은 정확히 한 구성요소에 속한다. 센서 입력 처리, 상태 판정, 구동 명령, 원격 측정, 이상 감시처럼 책임이 같은 기능을 한 구성요소로 묶는다.\n- key: 이 응답 안에서 구성요소를 가리키는 짧은 영문 이름, name: 구성요소 이름(한국어)\n- function_ids: 위 기능 목록의 ID, message_ids: 이 구성요소가 주고받는 메시지 ID(근거의 메시지 청크에 있는 것만)\n- links: 한 구성요소가 만든 메시지를 다른 구성요소가 쓰는 경우마다 from, to 에 key 를, message_id 에 메시지 ID 를 적는다",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "components",
+   "links"
+  ],
+  "properties": {
+   "components": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "key",
+      "name",
+      "function_ids",
+      "message_ids"
+     ],
+     "properties": {
+      "key": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "function_ids": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      },
+      "message_ids": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   },
+   "links": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "from",
+      "to",
+      "message_id"
+     ],
+     "properties": {
+      "from": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string"
+      },
+      "message_id": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "schema_failures": [],
+ "response": {
+  "components": [
+   {
+    "key": "SENS",
+    "name": "센서 입력 처리",
+    "function_ids": [
+     "FN-019",
+     "FN-024",
+     "FN-035",
+     "FN-036",
+     "FN-037",
+     "FN-038",
+     "FN-039",
+     "FN-040",
+     "FN-041",
+     "FN-042",
+     "FN-044",
+     "FN-045",
+     "FN-046"
+    ],
+    "message_ids": [
+     "IMU_DATA",
+     "BARO_DATA",
+     "GNSS_DATA",
+     "BATT_DATA",
+     "GND_CMD"
+    ]
+   },
+   {
+    "key": "FSM",
+    "name": "비행 상태 판정",
+    "function_ids": [
+     "FN-001",
+     "FN-003",
+     "FN-004",
+     "FN-005",
+     "FN-007",
+     "FN-008",
+     "FN-009",
+     "FN-010",
+     "FN-011",
+     "FN-012",
+     "FN-013",
+     "FN-016",
+     "FN-017",
+     "FN-018",
+     "FN-027",
+     "FN-028"
+    ],
+    "message_ids": [
+     "IMU_DATA",
+     "BARO_DATA",
+     "GNSS_DATA",
+     "BATT_DATA",
+     "GND_CMD",
+     "STATE_EVT"
+    ]
+   },
+   {
+    "key": "PYRO",
+    "name": "점화 구동 명령",
+    "function_ids": [
+     "FN-014",
+     "FN-015",
+     "FN-047"
+    ],
+    "message_ids": [
+     "PYRO_CMD"
+    ]
+   },
+   {
+    "key": "TLM",
+    "name": "원격 측정 및 회수 비컨",
+    "function_ids": [
+     "FN-020",
+     "FN-021",
+     "FN-032",
+     "FN-033",
+     "FN-034",
+     "FN-048"
+    ],
+    "message_ids": [
+     "BATT_DATA",
+     "GNSS_DATA",
+     "TELEMETRY",
+     "STATE_EVT",
+     "BEACON"
+    ]
+   },
+   {
+    "key": "FDIR",
+    "name": "이상 감시 및 SAFE 처리",
+    "function_ids": [
+     "FN-006",
+     "FN-022",
+     "FN-023",
+     "FN-026",
+     "FN-029",
+     "FN-030",
+     "FN-031"
+    ],
+    "message_ids": [
+     "IMU_DATA",
+     "BATT_DATA",
+     "GND_CMD",
+     "FAULT_EVT"
+    ]
+   }
+  ],
+  "links": [
+   {
+    "from": "SENS",
+    "to": "FSM",
+    "message_id": "IMU_DATA"
+   },
+   {
+    "from": "SENS",
+    "to": "FSM",
+    "message_id": "BARO_DATA"
+   },
+   {
+    "from": "SENS",
+    "to": "FSM",
+    "message_id": "GNSS_DATA"
+   },
+   {
+    "from": "SENS",
+    "to": "FSM",
+    "message_id": "BATT_DATA"
+   },
+   {
+    "from": "SENS",
+    "to": "FSM",
+    "message_id": "GND_CMD"
+   },
+   {
+    "from": "SENS",
+    "to": "FDIR",
+    "message_id": "IMU_DATA"
+   },
+   {
+    "from": "SENS",
+    "to": "FDIR",
+    "message_id": "BATT_DATA"
+   },
+   {
+    "from": "SENS",
+    "to": "FDIR",
+    "message_id": "GND_CMD"
+   },
+   {
+    "from": "SENS",
+    "to": "TLM",
+    "message_id": "BATT_DATA"
+   },
+   {
+    "from": "SENS",
+    "to": "TLM",
+    "message_id": "GNSS_DATA"
+   }
+  ]
+ }
+}
