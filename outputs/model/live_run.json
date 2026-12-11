@@ -1,0 +1,106 @@
+{
+ "settings": {
+  "provider": "claude-cli",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "structured_output": "json_schema",
+  "tools": "none",
+  "temperature": "설정 불가(이 모델과 CLI 는 temperature 인자를 받지 않음)",
+  "element_ids": "인용 요구사항 ID 에서 코드로 정함"
+ },
+ "calls": 6,
+ "schema_failures": 0,
+ "structure": {
+  "TR-01": [
+   "SRS-003",
+   "SRS-005"
+  ],
+  "TR-02": [
+   "SRS-007",
+   "SRS-008"
+  ],
+  "TR-03": [
+   "SRS-003",
+   "SRS-005",
+   "SRS-006"
+  ],
+  "TR-04": [
+   "SRS-003",
+   "SRS-005",
+   "SRS-006"
+  ],
+  "TR-05": [
+   "SRS-003"
+  ],
+  "TR-06": [
+   "SRS-022",
+   "SRS-023",
+   "SRS-026"
+  ],
+  "TR-07": [
+   "SRS-026",
+   "SRS-029",
+   "SRS-031"
+  ],
+  "TR-08": [
+   "SRS-010"
+  ],
+  "TR-09": [
+   "SRS-011",
+   "SRS-013",
+   "SRS-014"
+  ],
+  "TR-10": [
+   "SRS-022",
+   "SRS-023",
+   "SRS-026"
+  ],
+  "TR-11": [
+   "SRS-026",
+   "SRS-029",
+   "SRS-031"
+  ],
+  "TR-12": [
+   "SRS-012",
+   "SRS-014"
+  ],
+  "TR-13": [
+   "SRS-013",
+   "SRS-014"
+  ],
+  "TR-14": [
+   "SRS-022",
+   "SRS-023",
+   "SRS-026"
+  ],
+  "TR-15": [
+   "SRS-026",
+   "SRS-029",
+   "SRS-031"
+  ],
+  "TR-16": [
+   "SRS-017"
+  ],
+  "TR-17": [
+   "SRS-022",
+   "SRS-023",
+   "SRS-026"
+  ],
+  "TR-18": [
+   "SRS-026",
+   "SRS-029",
+   "SRS-031"
+  ],
+  "TR-19": [
+   "SRS-018"
+  ],
+  "TR-20": [
+   "SRS-014",
+   "SRS-025"
+  ],
+  "TR-21": [
+   "SRS-018",
+   "SRS-027"
+  ]
+ }
+}

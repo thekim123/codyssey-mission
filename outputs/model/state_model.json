@@ -1,0 +1,694 @@
+{
+ "initial_state": "PAD",
+ "states": [
+  {
+   "id": "PAD",
+   "terminal": false,
+   "safety": false
+  },
+  {
+   "id": "BOOST",
+   "terminal": false,
+   "safety": false
+  },
+  {
+   "id": "COAST",
+   "terminal": false,
+   "safety": false
+  },
+  {
+   "id": "APOGEE",
+   "terminal": false,
+   "safety": false
+  },
+  {
+   "id": "DESCENT",
+   "terminal": false,
+   "safety": false
+  },
+  {
+   "id": "RECOVERY",
+   "terminal": true,
+   "safety": false
+  },
+  {
+   "id": "SAFE",
+   "terminal": false,
+   "safety": true
+  }
+ ],
+ "transitions": [
+  {
+   "id": "TR-01",
+   "call_id": "MODEL-TR-PAD",
+   "from": "PAD",
+   "to": "PAD",
+   "event": "GND_CMD",
+   "priority": 1,
+   "guard": "GND_CMD.cmd == ARM and last(GNSS_DATA.fix) == 3 and last(BATT_DATA.voltage_v) >= 7.0",
+   "guard_terms": [
+    "GND_CMD.cmd == ARM",
+    "last(GNSS_DATA.fix) == 3",
+    "last(BATT_DATA.voltage_v) >= 7.0"
+   ],
+   "action": "set armed",
+   "actions": [
+    "set armed"
+   ],
+   "req_ids": [
+    "SRS-003",
+    "SRS-005"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-GND_CMD",
+    "CH-SRS-003",
+    "CH-SRS-005"
+   ],
+   "safety_critical": false
+  },
+  {
+   "id": "TR-02",
+   "call_id": "MODEL-TR-PAD",
+   "from": "PAD",
+   "to": "BOOST",
+   "event": "IMU_DATA",
+   "priority": 1,
+   "guard": "armed and run(IMU_DATA.accel_z >= 30) >= 5",
+   "guard_terms": [
+    "armed",
+    "run(IMU_DATA.accel_z >= 30) >= 5"
+   ],
+   "action": "none",
+   "actions": [],
+   "req_ids": [
+    "SRS-007",
+    "SRS-008"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-IMU_DATA",
+    "CH-SRS-007",
+    "CH-SRS-008"
+   ],
+   "safety_critical": false
+  },
+  {
+   "id": "TR-03",
+   "call_id": "MODEL-TR-PAD",
+   "from": "PAD",
+   "to": "PAD",
+   "event": "GND_CMD",
+   "priority": 2,
+   "guard": "GND_CMD.cmd == ARM and last(GNSS_DATA.fix) != 3",
+   "guard_terms": [
+    "GND_CMD.cmd == ARM",
+    "last(GNSS_DATA.fix) != 3"
+   ],
+   "action": "emit FAULT_EVT(code=ARM_REJECTED)",
+   "actions": [
+    "emit FAULT_EVT(code=ARM_REJECTED)"
+   ],
+   "req_ids": [
+    "SRS-003",
+    "SRS-005",
+    "SRS-006"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-FAULT_EVT",
+    "CH-SRS-003",
+    "CH-SRS-005",
+    "CH-SRS-006"
+   ],
+   "safety_critical": false
+  },
+  {
+   "id": "TR-04",
+   "call_id": "MODEL-TR-PAD",
+   "from": "PAD",
+   "to": "PAD",
+   "event": "GND_CMD",
+   "priority": 3,
+   "guard": "GND_CMD.cmd == ARM and last(BATT_DATA.voltage_v) < 7.0",
+   "guard_terms": [
+    "GND_CMD.cmd == ARM",
+    "last(BATT_DATA.voltage_v) < 7.0"
+   ],
+   "action": "emit FAULT_EVT(code=ARM_REJECTED)",
+   "actions": [
+    "emit FAULT_EVT(code=ARM_REJECTED)"
+   ],
+   "req_ids": [
+    "SRS-003",
+    "SRS-005",
+    "SRS-006"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-FAULT_EVT",
+    "CH-SRS-003",
+    "CH-SRS-005",
+    "CH-SRS-006"
+   ],
+   "safety_critical": false
+  },
+  {
+   "id": "TR-05",
+   "call_id": "MODEL-TR-PAD",
+   "from": "PAD",
+   "to": "PAD",
+   "event": "GND_CMD",
+   "priority": 4,
+   "guard": "GND_CMD.cmd == DISARM",
+   "guard_terms": [
+    "GND_CMD.cmd == DISARM"
+   ],
+   "action": "clear armed",
+   "actions": [
+    "clear armed"
+   ],
+   "req_ids": [
+    "SRS-003"
+   ],
+   "evidence_chunks": [
+    "CH-MSG-GND_CMD",
+    "CH-SRS-003"
+   ],
+   "safety_critical": false
+  },
+  {
+   "id": "TR-06",
+   "call_id": "MODEL-TR-BOOST",
+   "from": "BOOST",
+   "to": "SAFE",
+   "event": "ANY",
+   "priority": 1,
+   "guard": "since_last(IMU_DATA) > 200",
+   "guard_terms": [
+    "since_last(IMU_DATA) > 200"
+   ],
+   "action": "emit FAULT_EVT(code=IMU_LOST)",
+   "actions": [
+    "emit FAULT_EVT(code=IMU_LOST)"
+   ],
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-022",
+    "CH-SRS-023",
+    "CH-SRS-026"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-07",
+   "call_id": "MODEL-TR-BOOST",
+   "from": "BOOST",
+   "to": "SAFE",
+   "event": "BATT_DATA",
+   "priority": 2,
+   "guard": "run(BATT_DATA.voltage_v < 6.6) >= 10",
+   "guard_terms": [
+    "run(BATT_DATA.voltage_v < 6.6) >= 10"
+   ],
+   "action": "emit FAULT_EVT(code=LOW_BATT)",
+   "actions": [
+    "emit FAULT_EVT(code=LOW_BATT)"
+   ],
+   "req_ids": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-031"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-026",
+    "CH-SRS-029",
+    "CH-SRS-031"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-08",
+   "call_id": "MODEL-TR-BOOST",
+   "from": "BOOST",
+   "to": "COAST",
+   "event": "IMU_DATA",
+   "priority": 3,
+   "guard": "run(IMU_DATA.accel_z < 0) >= 5",
+   "guard_terms": [
+    "run(IMU_DATA.accel_z < 0) >= 5"
+   ],
+   "action": "none",
+   "actions": [],
+   "req_ids": [
+    "SRS-010"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-010"
+   ],
+   "safety_critical": false
+  },
+  {
+   "id": "TR-09",
+   "call_id": "MODEL-TR-BOOST",
+   "from": "BOOST",
+   "to": "APOGEE",
+   "event": "ANY",
+   "priority": 4,
+   "guard": "since_enter(BOOST) >= 25000",
+   "guard_terms": [
+    "since_enter(BOOST) >= 25000"
+   ],
+   "action": "emit PYRO_CMD(channel=DROGUE, duration_ms=1000)",
+   "actions": [
+    "emit PYRO_CMD(channel=DROGUE, duration_ms=1000)"
+   ],
+   "req_ids": [
+    "SRS-011",
+    "SRS-013",
+    "SRS-014"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-011",
+    "CH-SRS-013",
+    "CH-SRS-014"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-10",
+   "call_id": "MODEL-TR-COAST",
+   "from": "COAST",
+   "to": "SAFE",
+   "event": "ANY",
+   "priority": 1,
+   "guard": "since_last(IMU_DATA) > 200",
+   "guard_terms": [
+    "since_last(IMU_DATA) > 200"
+   ],
+   "action": "emit FAULT_EVT(code=IMU_LOST)",
+   "actions": [
+    "emit FAULT_EVT(code=IMU_LOST)"
+   ],
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-022",
+    "CH-SRS-023",
+    "CH-SRS-026"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-11",
+   "call_id": "MODEL-TR-COAST",
+   "from": "COAST",
+   "to": "SAFE",
+   "event": "BATT_DATA",
+   "priority": 2,
+   "guard": "run(BATT_DATA.voltage_v < 6.6) >= 10",
+   "guard_terms": [
+    "run(BATT_DATA.voltage_v < 6.6) >= 10"
+   ],
+   "action": "emit FAULT_EVT(code=LOW_BATT)",
+   "actions": [
+    "emit FAULT_EVT(code=LOW_BATT)"
+   ],
+   "req_ids": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-031"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-026",
+    "CH-SRS-029",
+    "CH-SRS-031"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-12",
+   "call_id": "MODEL-TR-COAST",
+   "from": "COAST",
+   "to": "APOGEE",
+   "event": "BARO_DATA",
+   "priority": 3,
+   "guard": "run(BARO_DATA.altitude_m < prev) >= 5",
+   "guard_terms": [
+    "run(BARO_DATA.altitude_m < prev) >= 5"
+   ],
+   "action": "emit PYRO_CMD(channel=DROGUE, duration_ms=1000)",
+   "actions": [
+    "emit PYRO_CMD(channel=DROGUE, duration_ms=1000)"
+   ],
+   "req_ids": [
+    "SRS-012",
+    "SRS-014"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-012",
+    "CH-SRS-014"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-13",
+   "call_id": "MODEL-TR-COAST",
+   "from": "COAST",
+   "to": "APOGEE",
+   "event": "ANY",
+   "priority": 4,
+   "guard": "since_enter(BOOST) >= 25000",
+   "guard_terms": [
+    "since_enter(BOOST) >= 25000"
+   ],
+   "action": "emit PYRO_CMD(channel=DROGUE, duration_ms=1000)",
+   "actions": [
+    "emit PYRO_CMD(channel=DROGUE, duration_ms=1000)"
+   ],
+   "req_ids": [
+    "SRS-013",
+    "SRS-014"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-013",
+    "CH-SRS-014"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-14",
+   "call_id": "MODEL-TR-APOGEE",
+   "from": "APOGEE",
+   "to": "SAFE",
+   "event": "ANY",
+   "priority": 1,
+   "guard": "since_last(IMU_DATA) > 200",
+   "guard_terms": [
+    "since_last(IMU_DATA) > 200"
+   ],
+   "action": "emit FAULT_EVT(code=IMU_LOST)",
+   "actions": [
+    "emit FAULT_EVT(code=IMU_LOST)"
+   ],
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-022",
+    "CH-SRS-023",
+    "CH-SRS-026"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-15",
+   "call_id": "MODEL-TR-APOGEE",
+   "from": "APOGEE",
+   "to": "SAFE",
+   "event": "BATT_DATA",
+   "priority": 2,
+   "guard": "run(BATT_DATA.voltage_v < 6.6) >= 10",
+   "guard_terms": [
+    "run(BATT_DATA.voltage_v < 6.6) >= 10"
+   ],
+   "action": "emit FAULT_EVT(code=LOW_BATT)",
+   "actions": [
+    "emit FAULT_EVT(code=LOW_BATT)"
+   ],
+   "req_ids": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-031"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-026",
+    "CH-SRS-029",
+    "CH-SRS-031"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-16",
+   "call_id": "MODEL-TR-APOGEE",
+   "from": "APOGEE",
+   "to": "DESCENT",
+   "event": "BARO_DATA",
+   "priority": 3,
+   "guard": "true",
+   "guard_terms": [],
+   "action": "none",
+   "actions": [],
+   "req_ids": [
+    "SRS-017"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-017"
+   ],
+   "safety_critical": false
+  },
+  {
+   "id": "TR-17",
+   "call_id": "MODEL-TR-DESCENT",
+   "from": "DESCENT",
+   "to": "SAFE",
+   "event": "ANY",
+   "priority": 1,
+   "guard": "since_last(IMU_DATA) > 200",
+   "guard_terms": [
+    "since_last(IMU_DATA) > 200"
+   ],
+   "action": "emit FAULT_EVT(code=IMU_LOST)",
+   "actions": [
+    "emit FAULT_EVT(code=IMU_LOST)"
+   ],
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-022",
+    "CH-SRS-023",
+    "CH-SRS-026"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-18",
+   "call_id": "MODEL-TR-DESCENT",
+   "from": "DESCENT",
+   "to": "SAFE",
+   "event": "BATT_DATA",
+   "priority": 2,
+   "guard": "run(BATT_DATA.voltage_v < 6.6) >= 10",
+   "guard_terms": [
+    "run(BATT_DATA.voltage_v < 6.6) >= 10"
+   ],
+   "action": "emit FAULT_EVT(code=LOW_BATT)",
+   "actions": [
+    "emit FAULT_EVT(code=LOW_BATT)"
+   ],
+   "req_ids": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-031"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-026",
+    "CH-SRS-029",
+    "CH-SRS-031"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-19",
+   "call_id": "MODEL-TR-DESCENT",
+   "from": "DESCENT",
+   "to": "RECOVERY",
+   "event": "BARO_DATA",
+   "priority": 3,
+   "guard": "run(abs(BARO_DATA.altitude_m - prev) <= 0.1) >= 50",
+   "guard_terms": [
+    "run(abs(BARO_DATA.altitude_m - prev) <= 0.1) >= 50"
+   ],
+   "action": "none",
+   "actions": [],
+   "req_ids": [
+    "SRS-018"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-018"
+   ],
+   "safety_critical": false
+  },
+  {
+   "id": "TR-20",
+   "call_id": "MODEL-TR-SAFE",
+   "from": "SAFE",
+   "to": "SAFE",
+   "event": "BARO_DATA",
+   "priority": 1,
+   "guard": "not pyro_sent and run(BARO_DATA.altitude_m < prev) >= 5",
+   "guard_terms": [
+    "not pyro_sent",
+    "run(BARO_DATA.altitude_m < prev) >= 5"
+   ],
+   "action": "emit PYRO_CMD(channel=DROGUE, duration_ms=1000)",
+   "actions": [
+    "emit PYRO_CMD(channel=DROGUE, duration_ms=1000)"
+   ],
+   "req_ids": [
+    "SRS-014",
+    "SRS-025"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-014",
+    "CH-SRS-025"
+   ],
+   "safety_critical": true
+  },
+  {
+   "id": "TR-21",
+   "call_id": "MODEL-TR-SAFE",
+   "from": "SAFE",
+   "to": "RECOVERY",
+   "event": "BARO_DATA",
+   "priority": 2,
+   "guard": "run(abs(BARO_DATA.altitude_m - prev) <= 0.1) >= 50",
+   "guard_terms": [
+    "run(abs(BARO_DATA.altitude_m - prev) <= 0.1) >= 50"
+   ],
+   "action": "none",
+   "actions": [],
+   "req_ids": [
+    "SRS-018",
+    "SRS-027"
+   ],
+   "evidence_chunks": [
+    "CH-SRS-018",
+    "CH-SRS-027"
+   ],
+   "safety_critical": false
+  }
+ ],
+ "semantics": {
+  "order": "메시지 하나마다: 범위를 벗어난 메시지는 버린다 -> 보관 값과 연속 개수를 갱신한다 -> 현재 상태에서 event 가 이 메시지 ID 이거나 ANY 인 전이를 priority 오름차순(같으면 전이 ID 순)으로 보고 guard 가 참인 첫 전이 하나만 실행한다",
+  "run": "run 의 연속 개수는 그 메시지 종류의 표본만 세고, 조건을 만족하지 않는 같은 종류 표본에서 0, 상태가 바뀌면 0 에서 다시 센다. prev 는 상태와 관계없이 바로 앞에 받은 같은 종류 표본이며 없으면 거짓이다",
+  "since_last": "지금 메시지로 마지막 수신 시각을 갱신하기 전의 값과 비교한다",
+  "self_loop": "from 과 to 가 같은 전이는 상태 변경이 아니다. STATE_EVT 를 내보내지 않고 연속 개수도 유지한다",
+  "guard": "guard 문자열은 guard_terms 를 ' and ' 로 이은 것이며, 빈 목록이면 'true' 이다",
+  "action": "action 문자열은 actions 를 '; ' 로 이은 것이며, 빈 목록이면 'none' 이다"
+ },
+ "behaviors": [
+  {
+   "id": "BH-STATE-EVT",
+   "req_ids": [
+    "SRS-001",
+    "SRS-034"
+   ],
+   "text": "상태가 바뀔 때마다 from_state, to_state 를 담은 STATE_EVT 를 한 번 내보낸다(SAFE 에서도)"
+  },
+  {
+   "id": "BH-RUN-COUNT",
+   "req_ids": [
+    "SRS-002",
+    "SRS-038"
+   ],
+   "text": "연속 개수와 직전 표본은 semantics.run 을 따르며 메시지 종류마다 최근 64개를 넘겨 보관하지 않는다"
+  },
+  {
+   "id": "BH-IGNORE-CMD",
+   "req_ids": [
+    "SRS-004",
+    "SRS-026"
+   ],
+   "text": "PAD 가 아닌 상태의 GND_CMD 는 어떤 전이에도 쓰이지 않으므로 무시된다"
+  },
+  {
+   "id": "BH-ENTER-TIME",
+   "req_ids": [
+    "SRS-011"
+   ],
+   "text": "상태마다 그 상태로 전이한 시각을 기록해 since_enter 에 쓴다"
+  },
+  {
+   "id": "BH-PYRO-ONCE",
+   "req_ids": [
+    "SRS-015"
+   ],
+   "text": "PYRO_CMD 는 한 비행에서 한 번을 넘지 않는다. 이미 보냈으면 emit PYRO_CMD 동작을 건너뛴다"
+  },
+  {
+   "id": "BH-GNSS-HOLD",
+   "req_ids": [
+    "SRS-019"
+   ],
+   "text": "마지막으로 받은 GNSS_DATA 의 lat_deg, lon_deg 를 보관한다"
+  },
+  {
+   "id": "BH-BEACON",
+   "req_ids": [
+    "SRS-020",
+    "SRS-021"
+   ],
+   "text": "RECOVERY 에서 보관한 위치를 담은 BEACON 을 1000 ms 마다 내보내며 첫 BEACON 은 전이한 메시지에서 내보낸다"
+  },
+  {
+   "id": "BH-RANGE",
+   "req_ids": [
+    "SRS-024"
+   ],
+   "text": "필드 값이 interfaces.yaml 의 범위를 벗어난 입력 메시지는 상태 판단에 쓰지 않고 버린다"
+  },
+  {
+   "id": "BH-TELEMETRY",
+   "req_ids": [
+    "SRS-032",
+    "SRS-033",
+    "SRS-034",
+    "SRS-048"
+   ],
+   "text": "TELEMETRY 를 100 ms 마다 state, altitude_m, batt_v(mV 정수)로 내보낸다(SAFE 에서도)"
+  },
+  {
+   "id": "BH-ORDER",
+   "req_ids": [
+    "SRS-035",
+    "SRS-036"
+   ],
+   "text": "같은 t_ms 의 입력은 들어온 순서대로 처리하고, 처리 중 파일이나 네트워크에 접근하지 않는다"
+  }
+ ],
+ "conflict_decisions": [
+  {
+   "pair": [
+    "SRS-008",
+    "SRS-009"
+   ],
+   "adopted": "SRS-008",
+   "value": 30
+  },
+  {
+   "pair": [
+    "SRS-005",
+    "SRS-044"
+   ],
+   "adopted": "SRS-005",
+   "value": 3
+  },
+  {
+   "pair": [
+    "SRS-029",
+    "SRS-030"
+   ],
+   "adopted": "SRS-029",
+   "value": 6.6
+  }
+ ]
+}

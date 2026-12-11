@@ -1,0 +1,11 @@
+{
+ "unreachable_states": [],
+ "dead_ends": [],
+ "nondeterministic_pairs": [],
+ "transitions_without_req": [],
+ "safety_unmarked": [],
+ "state_requirements_covered": 10,
+ "state_requirements_total": 10,
+ "state_requirements_uncovered": [],
+ "passed": true
+}

@@ -1,0 +1,214 @@
+{
+ "prompt_sha256": "50bbbc10e30c153223d58fa35d8ef327ea183dec8907fab7ead2eef727c9ce87",
+ "call_id": "MODEL-TR-PAD",
+ "model": "claude-opus-5-5",
+ "params": {
+  "effort": "low",
+  "structured_output": "json_schema"
+ },
+ "system": "너는 항공전자 비행 소프트웨어의 상태 전이 모델을 만드는 엔지니어를 돕는다. 주어진 근거 청크에 적힌 내용만 쓰고, 근거에 없는 요구사항 ID, 청크 ID, 메시지 ID, 필드 이름을 만들지 않는다. 조건과 동작은 정해진 부품 문법만 쓴다. 응답은 지정된 JSON 스키마만 따른다.",
+ "prompt": "출발 상태: PAD\n상태 목록: PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE (초기 상태 PAD, 끝 상태 RECOVERY, 안전 상태 SAFE)\n\n메시지 목록(ID (생산 -> 소비): 필드(단위, 범위)):\nIMU_DATA (IMU -> OBC): accel_z(m/s^2, [-160, 160]), seq(count, [0, 65535])\nBARO_DATA (BARO -> OBC): altitude_m(m, [0, 5000]), pressure_pa(Pa, [10000, 110000])\nGNSS_DATA (GNSS -> OBC): lat_deg(deg, [-90, 90]), lon_deg(deg, [-180, 180]), alt_m(m, [-500, 20000]), fix(enum, [0, 3])\nBATT_DATA (BATT -> OBC): voltage_v(V, [0, 12])\nGND_CMD (GROUND -> OBC): cmd(enum, ['ARM', 'DISARM'])\nPYRO_CMD (OBC -> PYRO): channel(enum, ['DROGUE']), duration_ms(ms, [0, 2000])\nSTATE_EVT (OBC -> RADIO): from_state(enum, ['PAD', 'BOOST', 'COAST', 'APOGEE', 'DESCENT', 'RECOVERY', 'SAFE']), to_state(enum, ['PAD', 'BOOST', 'COAST', 'APOGEE', 'DESCENT', 'RECOVERY', 'SAFE'])\nFAULT_EVT (OBC -> RADIO): code(enum, ['IMU_LOST', 'LOW_BATT', 'ARM_REJECTED']), state(enum, ['PAD', 'BOOST', 'COAST', 'APOGEE', 'DESCENT', 'RECOVERY', 'SAFE'])\nTELEMETRY (OBC -> RADIO): state(enum, ['PAD', 'BOOST', 'COAST', 'APOGEE', 'DESCENT', 'RECOVERY', 'SAFE']), altitude_m(m, [0, 5000]), batt_v(V, [0, 12])\nBEACON (OBC -> RADIO): lat_deg(deg, [-90, 90]), lon_deg(deg, [-180, 180])\n\n근거 청크(줄마다 [청크 ID] 본문):\n[CH-SRS-013] SRS-013 (state COAST test) 상위 SYS-006. BOOST 나 COAST 상태에서 BOOST 로 전이한 시각부터 25000 ms 이상 지난 메시지를 처음 받으면 그 메시지에서 APOGEE 로 전이한다.\n[CH-SRS-022] SRS-022 (state ALL test) 상위 SYS-009. BOOST, COAST, APOGEE, DESCENT 상태에서 마지막 IMU_DATA 를 받은 시각보다 200 ms 를 넘겨 지난 메시지를 받으면 그 메시지에서 SAFE 로 전이한다.\n[CH-SRS-007] SRS-007 (safety PAD test) 상위 SYS-003. 무장하지 않은 동안에는 가속도 값과 관계없이 PAD 에서 다른 상태로 전이하지 않는다.\n[CH-SRS-008] SRS-008 (state PAD test) 상위 SYS-004. PAD 상태에서 무장되어 있고 IMU_DATA 의 accel_z 가 30 m/s^2 이상인 표본이 연속 5개 들어오면 다섯째 표본에서 BOOST 로 전이한다.\n[CH-SRS-027] SRS-027 (state SAFE test) 상위 SYS-009. SAFE 상태에서 SRS-018 과 같은 착지 조건이 성립하면 RECOVERY 로 전이한다.\n[CH-SRS-003] SRS-003 (state PAD test) 상위 SYS-002. PAD 상태에서 cmd 가 ARM 인 GND_CMD 를 받고 SRS-005 의 수락 조건을 만족하면 무장하고, cmd 가 DISARM 인 GND_CMD 를 받으면 무장을 해제하며, 두 경우 모두 PAD 에 머문다.\n[CH-SRS-017] SRS-017 (state APOGEE test) 상위 SYS-007. APOGEE 로 전이한 뒤 처음 받은 BARO_DATA 에서 DESCENT 로 전이한다.\n[CH-SRS-010] SRS-010 (state BOOST test) 상위 SYS-005. BOOST 상태에서 accel_z 가 0 m/s^2 미만인 IMU_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 COAST 로 전이한다.\n[CH-SRS-012] SRS-012 (state COAST test) 상위 SYS-006. COAST 상태에서 altitude_m 가 직전 BARO_DATA 표본보다 낮은 BARO_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 APOGEE 로 전이한다.\n[CH-SRS-029] SRS-029 (state ALL test) 상위 SYS-010. BOOST, COAST, APOGEE, DESCENT 상태에서 voltage_v 가 6.6 V 미만인 BATT_DATA 표본이 연속 10개 들어오면 열째 표본에서 SAFE 로 전이한다.\n[CH-SRS-018] SRS-018 (state DESCENT test) 상위 SYS-007. DESCENT 상태에서 altitude_m 가 직전 BARO_DATA 표본과 0.1 m 이하로 차이 나는 BARO_DATA 표본이 연속 50개 들어오면 쉰째 표본에서 RECOVERY 로 전이한다.\n[CH-SRS-004] SRS-004 (function ALL test) 상위 SYS-002. PAD 가 아닌 상태에서 받은 GND_CMD 는 cmd 값과 관계없이 무시한다.\n[CH-SRS-023] SRS-023 (function SAFE test) 상위 SYS-009. SRS-022 로 SAFE 에 들어가면 code 가 IMU_LOST 인 FAULT_EVT 를 내보낸다.\n[CH-SRS-031] SRS-031 (function SAFE test) 상위 SYS-010. SRS-029 로 SAFE 에 들어가면 code 가 LOW_BATT 인 FAULT_EVT 를 내보낸다.\n[CH-SRS-025] SRS-025 (safety SAFE test) 상위 SYS-009. SAFE 상태에서 PYRO_CMD 를 아직 내보내지 않았고 altitude_m 가 직전 BARO_DATA 표본보다 낮은 BARO_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 SRS-014 와 같은 PYRO_CMD 를 한 번 내보낸다.\n[CH-SRS-014] SRS-014 (safety APOGEE test) 상위 SYS-006. APOGEE 로 전이할 때 channel 이 DROGUE 이고 duration_ms 가 1000 인 PYRO_CMD 를 한 번 내보낸다.\n[CH-SRS-006] SRS-006 (function PAD test) 상위 SYS-003. ARM 을 수락하지 않으면 무장하지 않고 code 가 ARM_REJECTED 인 FAULT_EVT 를 내보낸다.\n[CH-SRS-020] SRS-020 (function RECOVERY test) 상위 SYS-008. RECOVERY 상태에서는 SRS-019 가 보관한 위치를 담은 BEACON 을 1000 ms 마다 내보낸다.\n[CH-SRS-026] SRS-026 (safety SAFE test) 상위 SYS-009. SAFE 에 들어가면 FAULT_EVT 를 내보내고, SAFE 에서 받은 GND_CMD 는 무시한다.\n[CH-SRS-005] SRS-005 (function PAD test) 상위 SYS-003. ARM 은 마지막으로 받은 GNSS_DATA 의 fix 가 3 이고 마지막으로 받은 BATT_DATA 의 voltage_v 가 7.0 V 이상일 때만 수락한다.\n[CH-SRS-019] SRS-019 (function ALL test) 상위 SYS-008. 마지막으로 받은 GNSS_DATA 의 lat_deg 와 lon_deg 를 보관한다.\n[CH-MSG-IMU_DATA] 메시지 IMU_DATA: 관성 센서 측정값. accel_z 는 중력을 뺀 기체 축 방향 가속도. 생산자 IMU, 소비자 OBC, 주기 20 ms. 필드 accel_z (float, 단위 m/s^2, 범위 -160 부터 160 까지); seq (int, 단위 count, 범위 0 부터 65535 까지)\n[CH-MSG-BARO_DATA] 메시지 BARO_DATA: 기압계 측정값. altitude_m 은 해수면 기준 기압 고도. 생산자 BARO, 소비자 OBC, 주기 40 ms. 필드 altitude_m (float, 단위 m, 범위 0 부터 5000 까지); pressure_pa (float, 단위 Pa, 범위 10000 부터 110000 까지)\n[CH-MSG-GNSS_DATA] 메시지 GNSS_DATA: 위성항법 수신기 측정값. fix 는 0(없음), 2(2차원), 3(3차원). 생산자 GNSS, 소비자 OBC, 주기 200 ms. 필드 lat_deg (float, 단위 deg, 범위 -90 부터 90 까지); lon_deg (float, 단위 deg, 범위 -180 부터 180 까지); alt_m (float, 단위 m, 범위 -500 부터 20000 까지); fix (int, 단위 enum, 범위 0 부터 3 까지)\n[CH-MSG-BATT_DATA] 메시지 BATT_DATA: 배터리 전압 감시기 측정값. 생산자 BATT, 소비자 OBC, 주기 100 ms. 필드 voltage_v (float, 단위 V, 범위 0 부터 12 까지)\n[CH-MSG-GND_CMD] 메시지 GND_CMD: 지상국 명령. 주기 없음(period_ms 0). 생산자 GROUND, 소비자 OBC, 주기 없음. 필드 cmd (str, 단위 enum, 범위 ARM, DISARM)\n[CH-MSG-PYRO_CMD] 메시지 PYRO_CMD: 점화 장치 작동 명령. 주기 없음(period_ms 0). 생산자 OBC, 소비자 PYRO, 주기 없음. 필드 channel (str, 단위 enum, 범위 DROGUE); duration_ms (int, 단위 ms, 범위 0 부터 2000 까지)\n[CH-MSG-STATE_EVT] 메시지 STATE_EVT: 상태 변경 알림. 주기 없음(period_ms 0). 생산자 OBC, 소비자 RADIO, 주기 없음. 필드 from_state (str, 단위 enum, 범위 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE); to_state (str, 단위 enum, 범위 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE)\n[CH-MSG-FAULT_EVT] 메시지 FAULT_EVT: 고장 알림. 주기 없음(period_ms 0). 생산자 OBC, 소비자 RADIO, 주기 없음. 필드 code (str, 단위 enum, 범위 IMU_LOST, LOW_BATT, ARM_REJECTED); state (str, 단위 enum, 범위 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE)\n[CH-MSG-TELEMETRY] 메시지 TELEMETRY: 지상으로 보내는 주기 상태 보고. 생산자 OBC, 소비자 RADIO, 주기 100 ms. 필드 state (str, 단위 enum, 범위 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE); altitude_m (float, 단위 m, 범위 0 부터 5000 까지); batt_v (float, 단위 V, 범위 0 부터 12 까지)\n[CH-MSG-BEACON] 메시지 BEACON: 회수용 위치 신호. 생산자 OBC, 소비자 RADIO, 주기 1000 ms. 필드 lat_deg (float, 단위 deg, 범위 -90 부터 90 까지); lon_deg (float, 단위 deg, 범위 -180 부터 180 까지)\n\n참고, 논리 아키텍처의 관련 기능:\n- FN-003 PAD 상태 ARM/DISARM 명령 처리 (요구사항 SRS-003)\n- FN-004 PAD 외 상태 지상 명령 무시 (요구사항 SRS-004)\n- FN-005 ARM 수락 조건 판정 (요구사항 SRS-005)\n- FN-006 ARM 거부 처리 및 고장 이벤트 발행 (요구사항 SRS-006)\n- FN-007 미무장 상태 PAD 전이 차단 (요구사항 SRS-007)\n- FN-008 PAD-BOOST 이륙 전이 판정 (요구사항 SRS-008)\n- FN-010 BOOST 상태 연소 종료 감지 및 COAST 전이 판정 기능 (요구사항 SRS-010)\n- FN-012 고도 연속 하강 기반 정점 전이 판정 (요구사항 SRS-012)\n- FN-013 경과 시간 기반 정점 전이 판정 (요구사항 SRS-013)\n- FN-014 정점 전이 시 감속 낙하산 점화 명령 송신 (요구사항 SRS-014)\n- FN-017 정점 이후 하강 전이 판정 (요구사항 SRS-017)\n- FN-018 착지 감지 및 회수 전이 판정 (요구사항 SRS-018)\n- FN-019 마지막 GNSS 위치 보관 (요구사항 SRS-019)\n- FN-020 회수 비컨 주기 송신 (요구사항 SRS-020)\n- FN-022 IMU 데이터 수신 지연 감시 및 SAFE 전이 (요구사항 SRS-022)\n- FN-023 IMU 손실 고장 이벤트 보고 (요구사항 SRS-023)\n- FN-026 SAFE 진입 고장 이벤트 송출 및 지상 명령 무시 (요구사항 SRS-026)\n- FN-027 SAFE 상태 착지 시 RECOVERY 전이 (요구사항 SRS-027)\n- FN-029 저전압 연속 표본 기반 SAFE 전이 (요구사항 SRS-029)\n- FN-031 저전압 SAFE 진입 고장 이벤트 송신 (요구사항 SRS-031)\n\n사람이 내린 충돌 해소 결정(이 값을 쓴다):\n- SRS-008 / SRS-009 충돌: SRS-008 를 채택하고 값 30 를 쓴다\n- SRS-005 / SRS-044 충돌: SRS-005 를 채택하고 값 3 를 쓴다\n- SRS-029 / SRS-030 충돌: SRS-029 를 채택하고 값 6.6 를 쓴다\n\n조건 부품(guard_terms 의 항목 하나가 부품 하나, 모두 참이어야 전이한다. 빈 목록이면 항상 참):\n- armed | not armed | not pyro_sent : 무장 여부, PYRO_CMD 를 이미 보냈는지\n- MSG.field OP 값 : 지금 받은 메시지(event 와 같은 메시지)의 필드 값. 예 GND_CMD.cmd == ARM\n- last(MSG.field) OP 숫자 : 마지막으로 받은 MSG 의 필드 값. 예 last(GNSS_DATA.fix) == 3\n- run(MSG.field OP 숫자) >= N : 그 조건을 만족하는 MSG 표본이 연속 N개. 예 run(IMU_DATA.accel_z >= 30) >= 5\n- run(MSG.field < prev) >= N : 직전 같은 종류 표본보다 작은 표본이 연속 N개(> prev 도 됨)\n- run(abs(MSG.field - prev) <= 숫자) >= N : 직전 표본과 차이가 숫자 이하인 표본이 연속 N개\n- since_enter(STATE) >= 밀리초 : STATE 로 전이한 시각부터 지금 메시지 시각까지\n- since_last(MSG) > 밀리초 : 지금 메시지 이전에 MSG 를 마지막으로 받은 시각부터 지금 메시지 시각까지\nOP 는 >=, <=, ==, !=, >, < 가운데 하나이고 부품 안의 띄어쓰기는 예와 똑같이 한 칸이다.\nrun 과 지금 메시지 부품을 쓰면 event 는 그 MSG 여야 한다. 시각 조건처럼 모든 메시지에서 보는 전이는 event 를 ANY 로 둔다.\n\n동작 부품(actions 의 항목 하나가 부품 하나, 없으면 빈 목록):\n- emit MSG(field=값, field=값) : 메시지를 내보낸다. 예 emit PYRO_CMD(channel=DROGUE, duration_ms=1000)\n  필드 state 는 생성기가 전이한 뒤 상태로 채우므로 적지 않는다. 나머지 필드는 모두 적는다.\n- set armed | clear armed : 무장, 무장 해제\n상태가 바뀔 때의 STATE_EVT, 주기 송신(TELEMETRY, BEACON)은 생성기가 하므로 적지 않는다.\n\n작업: 근거의 소프트웨어 요구사항(SRS)이 정한, PAD 에서 나가는 전이를 모두 만든다. PAD 에 머물면서 동작만 하는 경우(예 무장, 무장 해제, 거부 알림, 안전 상태의 사출)는 to 를 PAD 로 둔다. PAD 에서 시작하지 않는 전이는 만들지 않는다.\n- to, event: 도착 상태, 전이를 일으키는 메시지 ID(시각 조건은 ANY)\n- priority: 같은 메시지에서 둘 이상의 전이가 동시에 참일 수 있을 때의 순서. 작은 수가 먼저이다. 안전 상태로 가는 전이를 먼저 두고, 같은 event 에서 조건이 더 많은(더 구체적인) 전이를 먼저 둔다\n- guard_terms, actions: 위 부품 문법만 쓴다. 수치는 요구사항 문장의 값을 그대로 옮긴다\n- req_ids: 이 전이를 정한 SRS ID(조건, 동작, 도착 상태의 근거가 된 SRS 를 모두)\n- evidence_chunks: req_ids 의 요구사항 청크를 반드시 포함하고 위 근거에 있는 청크 ID 만 쓴다\n- safety_critical: 도착 상태가 안전 상태이거나 동작이 PYRO_CMD 를 내보내면 true",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "transitions"
+  ],
+  "properties": {
+   "transitions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "to",
+      "event",
+      "priority",
+      "guard_terms",
+      "actions",
+      "req_ids",
+      "evidence_chunks",
+      "safety_critical"
+     ],
+     "properties": {
+      "to": {
+       "type": "string",
+       "enum": [
+        "PAD",
+        "BOOST",
+        "COAST",
+        "APOGEE",
+        "DESCENT",
+        "RECOVERY",
+        "SAFE"
+       ]
+      },
+      "event": {
+       "type": "string",
+       "enum": [
+        "BARO_DATA",
+        "BATT_DATA",
+        "BEACON",
+        "FAULT_EVT",
+        "GND_CMD",
+        "GNSS_DATA",
+        "IMU_DATA",
+        "PYRO_CMD",
+        "STATE_EVT",
+        "TELEMETRY",
+        "ANY"
+       ]
+      },
+      "priority": {
+       "type": "integer"
+      },
+      "guard_terms": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "actions": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "req_ids": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      },
+      "evidence_chunks": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      },
+      "safety_critical": {
+       "type": "boolean"
+      }
+     }
+    }
+   }
+  }
+ },
+ "schema_failures": [],
+ "response": {
+  "transitions": [
+   {
+    "to": "PAD",
+    "event": "GND_CMD",
+    "priority": 1,
+    "guard_terms": [
+     "GND_CMD.cmd == ARM",
+     "last(GNSS_DATA.fix) == 3",
+     "last(BATT_DATA.voltage_v) >= 7.0"
+    ],
+    "actions": [
+     "set armed"
+    ],
+    "req_ids": [
+     "SRS-003",
+     "SRS-005"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-003",
+     "CH-SRS-005",
+     "CH-MSG-GND_CMD"
+    ],
+    "safety_critical": false
+   },
+   {
+    "to": "PAD",
+    "event": "GND_CMD",
+    "priority": 2,
+    "guard_terms": [
+     "GND_CMD.cmd == ARM",
+     "last(GNSS_DATA.fix) != 3"
+    ],
+    "actions": [
+     "emit FAULT_EVT(code=ARM_REJECTED)"
+    ],
+    "req_ids": [
+     "SRS-003",
+     "SRS-005",
+     "SRS-006"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-003",
+     "CH-SRS-005",
+     "CH-SRS-006",
+     "CH-MSG-FAULT_EVT"
+    ],
+    "safety_critical": false
+   },
+   {
+    "to": "PAD",
+    "event": "GND_CMD",
+    "priority": 3,
+    "guard_terms": [
+     "GND_CMD.cmd == ARM",
+     "last(BATT_DATA.voltage_v) < 7.0"
+    ],
+    "actions": [
+     "emit FAULT_EVT(code=ARM_REJECTED)"
+    ],
+    "req_ids": [
+     "SRS-003",
+     "SRS-005",
+     "SRS-006"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-003",
+     "CH-SRS-005",
+     "CH-SRS-006",
+     "CH-MSG-FAULT_EVT"
+    ],
+    "safety_critical": false
+   },
+   {
+    "to": "PAD",
+    "event": "GND_CMD",
+    "priority": 4,
+    "guard_terms": [
+     "GND_CMD.cmd == DISARM"
+    ],
+    "actions": [
+     "clear armed"
+    ],
+    "req_ids": [
+     "SRS-003"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-003",
+     "CH-MSG-GND_CMD"
+    ],
+    "safety_critical": false
+   },
+   {
+    "to": "BOOST",
+    "event": "IMU_DATA",
+    "priority": 1,
+    "guard_terms": [
+     "armed",
+     "run(IMU_DATA.accel_z >= 30) >= 5"
+    ],
+    "actions": [],
+    "req_ids": [
+     "SRS-008",
+     "SRS-007"
+    ],
+    "evidence_chunks": [
+     "CH-SRS-008",
+     "CH-SRS-007",
+     "CH-MSG-IMU_DATA"
+    ],
+    "safety_critical": false
+   }
+  ]
+ }
+}
