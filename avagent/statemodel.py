@@ -42,6 +42,8 @@ GUARD_TERMS = {
     "run_abs": re.compile(rf"run\(abs\(({_MSG})\.({_FIELD}) - prev\) (<=|<) ({_NUM})\) >= (\d+)"),
     "since_enter": re.compile(rf"since_enter\(({_WORD})\) (>=|>) (\d+)"),
     "since_last": re.compile(rf"since_last\(({_MSG})\) (>=|>) (\d+)"),
+    # 사람이 넣는 수정(configs/model_fixes.yaml)에서만 쓴다. LLM 에게 주는 부품 설명(GUARD_HELP)에는 없다.
+    "not_all": re.compile(r"not\((.+)\)"),
 }
 ACTION_TERMS = {
     "emit": re.compile(rf"emit ({_MSG})\((.*)\)"),
@@ -75,6 +77,8 @@ SEMANTICS = {
            "상태가 바뀌면 0 에서 다시 센다. prev 는 상태와 관계없이 바로 앞에 받은 같은 종류 표본이며 없으면 거짓이다",
     "since_last": "지금 메시지로 마지막 수신 시각을 갱신하기 전의 값과 비교한다",
     "last": "그 메시지를 한 번도 받지 않았으면 last 부품은 비교 연산자와 관계없이 거짓이다",
+    "not": "not(A and B) 는 괄호 안의 last 부품이 모두 참일 때만 거짓이다. 받은 적 없는 메시지의 last 부품은 "
+           "거짓이므로 그때 not 은 참이다. 사람이 넣는 수정에서만 쓰는 부품이다",
     "self_loop": "from 과 to 가 같은 전이는 상태 변경이 아니다. STATE_EVT 를 내보내지 않고 연속 개수도 유지한다",
     "guard": "guard 문자열은 guard_terms 를 ' and ' 로 이은 것이며, 빈 목록이면 'true' 이다",
     "action": "action 문자열은 actions 를 '; ' 로 이은 것이며, 빈 목록이면 'none' 이다",
@@ -144,6 +148,14 @@ def check_guard_term(term, event, messages, states):
     if kind is None:
         return f"조건 부품 문법에 맞지 않음: {term!r}"
     m = GUARD_TERMS[kind].fullmatch(term)
+    if kind == "not_all":
+        for inner in m.group(1).split(" and "):
+            if not GUARD_TERMS["last"].fullmatch(inner):
+                return f"not( ) 안에는 last 부품만 쓴다: {inner!r}"
+            error = check_guard_term(inner, event, messages, states)
+            if error:
+                return error
+        return None
     if kind == "flag":
         if term in ("armed", "pyro_sent", "not armed", "not pyro_sent"):
             return None

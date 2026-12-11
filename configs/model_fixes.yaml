@@ -12,8 +12,10 @@ fixes:
       content_sha256: a51293d23d49525cfb21b5bb1cd11ecc9e925f0ef2bef8df8bda484ca1b389b8
     reason: >-
       GNSS_DATA 나 BATT_DATA 를 한 번도 받지 않은 상태의 ARM 은 수락(TR-01)도 거부(TR-03, TR-04)도 참이 되지 않아
-      SRS-006 의 ARM_REJECTED 가 나가지 않았다. 거부 사유를 하나씩 나열하지 않고, 수락 전이 다음 순서에
-      'ARM 이면 거부' 전이 하나를 두어 수락하지 않은 ARM 은 모두 거부되게 한다 (SRS-006 '수락하지 않으면').
+      SRS-006 의 ARM_REJECTED 가 나가지 않았다. 거부 사유를 하나씩 나열하지 않고, 'ARM 이고 수락 조건(SRS-005)이
+      아니면 거부' 전이 하나로 바꾼다 (SRS-006 '수락하지 않으면'). 받은 값이 없으면 last 부품이 거짓이라 not( ) 이 참이 된다.
+      처음에는 조건을 'ARM 이면'으로만 두고 수락 전이 다음 순서에 놓았으나, 전이 하나만 읽으면 요구사항 문장과 뜻이
+      달라 보여 조건에 수락 조건의 부정을 그대로 적었다.
     remove:
       - {from: PAD, event: GND_CMD, guard: "GND_CMD.cmd == ARM and last(GNSS_DATA.fix) != 3"}
       - {from: PAD, event: GND_CMD, guard: "GND_CMD.cmd == ARM and last(BATT_DATA.voltage_v) < 7.0"}
@@ -21,8 +23,10 @@ fixes:
       - from: PAD
         to: PAD
         event: GND_CMD
-        priority: 2              # 수락 전이(priority 1) 다음, DISARM(priority 4) 앞
-        guard_terms: ["GND_CMD.cmd == ARM"]
+        priority: 2              # 수락 전이(priority 1) 다음. 조건이 수락 전이와 겹치지 않아 순서에 기대지 않는다
+        guard_terms:
+          - "GND_CMD.cmd == ARM"
+          - "not(last(GNSS_DATA.fix) == 3 and last(BATT_DATA.voltage_v) >= 7.0)"
         actions: ["emit FAULT_EVT(code=ARM_REJECTED)"]
         req_ids: [SRS-003, SRS-005, SRS-006]
         safety_critical: false

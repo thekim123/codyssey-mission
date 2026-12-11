@@ -98,9 +98,10 @@
    "to": "PAD",
    "event": "GND_CMD",
    "priority": 2,
-   "guard": "GND_CMD.cmd == ARM",
+   "guard": "GND_CMD.cmd == ARM and not(last(GNSS_DATA.fix) == 3 and last(BATT_DATA.voltage_v) >= 7.0)",
    "guard_terms": [
-    "GND_CMD.cmd == ARM"
+    "GND_CMD.cmd == ARM",
+    "not(last(GNSS_DATA.fix) == 3 and last(BATT_DATA.voltage_v) >= 7.0)"
    ],
    "action": "emit FAULT_EVT(code=ARM_REJECTED)",
    "actions": [
@@ -553,6 +554,7 @@
   "run": "run 의 연속 개수는 그 메시지 종류의 표본만 세고, 조건을 만족하지 않는 같은 종류 표본에서 0, 상태가 바뀌면 0 에서 다시 센다. prev 는 상태와 관계없이 바로 앞에 받은 같은 종류 표본이며 없으면 거짓이다",
   "since_last": "지금 메시지로 마지막 수신 시각을 갱신하기 전의 값과 비교한다",
   "last": "그 메시지를 한 번도 받지 않았으면 last 부품은 비교 연산자와 관계없이 거짓이다",
+  "not": "not(A and B) 는 괄호 안의 last 부품이 모두 참일 때만 거짓이다. 받은 적 없는 메시지의 last 부품은 거짓이므로 그때 not 은 참이다. 사람이 넣는 수정에서만 쓰는 부품이다",
   "self_loop": "from 과 to 가 같은 전이는 상태 변경이 아니다. STATE_EVT 를 내보내지 않고 연속 개수도 유지한다",
   "guard": "guard 문자열은 guard_terms 를 ' and ' 로 이은 것이며, 빈 목록이면 'true' 이다",
   "action": "action 문자열은 actions 를 '; ' 로 이은 것이며, 빈 목록이면 'none' 이다"
@@ -670,7 +672,7 @@
     "artifact_id": "TR-03",
     "content_sha256": "a51293d23d49525cfb21b5bb1cd11ecc9e925f0ef2bef8df8bda484ca1b389b8"
    },
-   "reason": "GNSS_DATA 나 BATT_DATA 를 한 번도 받지 않은 상태의 ARM 은 수락(TR-01)도 거부(TR-03, TR-04)도 참이 되지 않아 SRS-006 의 ARM_REJECTED 가 나가지 않았다. 거부 사유를 하나씩 나열하지 않고, 수락 전이 다음 순서에 'ARM 이면 거부' 전이 하나를 두어 수락하지 않은 ARM 은 모두 거부되게 한다 (SRS-006 '수락하지 않으면').",
+   "reason": "GNSS_DATA 나 BATT_DATA 를 한 번도 받지 않은 상태의 ARM 은 수락(TR-01)도 거부(TR-03, TR-04)도 참이 되지 않아 SRS-006 의 ARM_REJECTED 가 나가지 않았다. 거부 사유를 하나씩 나열하지 않고, 'ARM 이고 수락 조건(SRS-005)이 아니면 거부' 전이 하나로 바꾼다 (SRS-006 '수락하지 않으면'). 받은 값이 없으면 last 부품이 거짓이라 not( ) 이 참이 된다. 처음에는 조건을 'ARM 이면'으로만 두고 수락 전이 다음 순서에 놓았으나, 전이 하나만 읽으면 요구사항 문장과 뜻이 달라 보여 조건에 수락 조건의 부정을 그대로 적었다.",
    "removed": [
     {
      "from": "PAD",
