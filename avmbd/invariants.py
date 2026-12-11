@@ -41,10 +41,11 @@ LOW_BATT_COUNT = 10
 
 
 def inv_low_batt_enters_safe(records):
-    """@trace SRS-029 SRS-030
+    """@trace SRS-029 SRS-030 SRS-002
     위험: 위험, 저전압에서 SAFE 로 가지 않으면 전원이 꺼지기 전에 고장 알림(FAULT_EVT)을 못 내고 사출 판단도 멈출 수 있다
     비행 상태(BOOST, COAST, APOGEE, DESCENT)에서 voltage_v 가 6.6 V 미만인 BATT_DATA 표본이 연속 10개 들어오면
     열째 표본을 처리한 뒤 상태가 SAFE 여야 한다. 그 뒤에도 SAFE 가 아니면 표본마다 위반이다.
+    연속 개수는 SRS-002 를 따라 BATT_DATA 표본만 세고, 6.6 V 이상 표본이나 상태 변경에서 0 으로 되돌린다.
     전압은 plant 의 실제 값이 아니라 FSM 이 받은 in_msg 의 값으로 센다. 이 요구사항은 받은 표본에 대한 반응 규칙이고,
     실제 값으로 세면 문턱 근처에서 잡음 때문에 정상 FSM 이 위반으로 잡힌다.
     """
@@ -56,5 +57,7 @@ def inv_low_batt_enters_safe(records):
             run = run + 1 if low else 0
             if run >= LOW_BATT_COUNT and r["state"] != "SAFE":
                 hits.append(r["t_ms"])
+        if r["state"] != before:
+            run = 0                      # 상태가 바뀌면 0 에서 다시 센다 (SRS-002)
         before = r["state"]
     return hits

@@ -61,7 +61,7 @@ LC-01과 LC-04를 한 모듈에 둔 이유: 메시지마다 생산자 모듈은 
 |---|---|---|---|---|---|
 | `inv_pyro_only_after_apogee` | SRS-014, SRS-015, SRS-025 | 파국적 | PYRO_CMD를 내보낸 순간 plant의 `velocity_mps`가 0 이하여야 한다 | 상승 중에 낙하산이 펼쳐지면 고속 기류에 낙하산이 찢기거나 기체가 부서져 회수 수단을 잃는다. 명세가 사출을 허용한 두 경우(정점, SAFE에서 하강 확인)는 모두 실제로 내려가는 중이므로 속도 하나로 두 경우를 함께 본다. | `defect_a` (nominal, 8000 ms) |
 | `inv_pyro_at_most_once` | SRS-015 | 위험 | 한 비행의 PYRO_CMD가 2개 이상이면 위반 | 점화 장치를 다시 작동시키면 이미 펼친 낙하산과 기체가 손상될 수 있다. 위반이면 첫 사출을 포함한 모든 사출 시각을 돌려준다. 두 번 쏜 비행에서는 어느 사출이 맞았는지 기록만으로 가릴 수 없어, 사출 전체를 다시 보게 하기 위해서다. | `defect_b` (nominal, 16000 ms와 16800 ms) |
-| `inv_low_batt_enters_safe` | SRS-029, SRS-030 | 위험 | 비행 상태(BOOST, COAST, APOGEE, DESCENT)에서 6.6 V 미만 BATT_DATA 표본이 연속 10개 들어오면 열째 표본을 처리한 뒤 상태가 SAFE여야 한다 | 저전압에서 SAFE로 가지 않으면 전원이 꺼지기 전에 고장 알림을 내지 못하고, SAFE에서만 하는 예비 사출 판단(SRS-025)도 시작하지 못한다. 기준값 6.6 V는 충돌 해소 기록에서 채택한 값이다. | `defect_c` (low_battery, 20915 ms부터) |
+| `inv_low_batt_enters_safe` | SRS-029, SRS-030, SRS-002 | 위험 | 비행 상태(BOOST, COAST, APOGEE, DESCENT)에서 6.6 V 미만 BATT_DATA 표본이 연속 10개 들어오면 열째 표본을 처리한 뒤 상태가 SAFE여야 한다. 연속 개수는 SRS-002대로 세어, 상태가 바뀌면 0에서 다시 센다 | 저전압에서 SAFE로 가지 않으면 전원이 꺼지기 전에 고장 알림을 내지 못하고, SAFE에서만 하는 예비 사출 판단(SRS-025)도 시작하지 못한다. 기준값 6.6 V는 충돌 해소 기록에서 채택한 값이다. | `defect_c` (low_battery, 20915 ms부터) |
 
 결함 확인 방법: `plant/faulty_fsm.py`의 결함 변형 3개를 `plant_scenarios.json`의 `faulty_checks`가 정한 시나리오로 실행해, 결함마다 위 불변식 하나가 위반 시각을 돌려주는 것을 확인했다. 불변식 하나가 결함 하나씩을 맡으며, 지정 시나리오에서 다른 결함의 불변식은 위반하지 않았다.
 
