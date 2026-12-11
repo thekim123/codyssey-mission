@@ -1,0 +1,81 @@
+artifact_id,artifact_type,reason,required,content_sha256,call_id,operator
+FN-001,function,검토 필수 아님,false,b0ba97cd8745590906aa6b8945ce4e1d668acd6a4e1a209ee1e0ca21eeb029da,ARCH-FN-SYS-001,thekim123
+FN-003,function,검토 필수 아님,false,220b78231dcfdabfdc91a59e4af118c9b80e7ca26ca0e1bee6f82f307ebd202c,ARCH-FN-SYS-002,thekim123
+FN-004,function,검토 필수 아님,false,d3ea9bb84d6c2650fc1b8fe940c0f23d011f7f9eba83b25774d4f2447e23b447,ARCH-FN-SYS-002,thekim123
+FN-005,function,검토 필수 아님,false,36356df97fcdaa1b95584e65bd451b180fa083d7faafc3f521c341a46cca031e,ARCH-FN-SYS-003,thekim123
+FN-006,function,검토 필수 아님,false,93c282f8a90150ebe6bedcaea602dbc4e11b060dd9c7d0172f12a2495d64508e,ARCH-FN-SYS-003,thekim123
+FN-007,function,안전 유형 요구사항 인용,true,e3ea6ec56236673c1a8376bbcae3120f6de8eab8073329c3c965cea159cd292c,ARCH-FN-SYS-003,thekim123
+FN-008,function,검토 필수 아님,false,b5264f92dab4f9618bdf114f0a45c23c2e67f00db49914b9dcf0d8ab2be86bec,ARCH-FN-SYS-004,thekim123
+FN-009,function,검토 필수 아님,false,2e15e7916f9182fa011d15a6fba2e02fc8ed27a331d2f998e417944679b89602,ARCH-FN-SYS-004,thekim123
+FN-010,function,검토 필수 아님,false,020f192645c722d03e13461480e8961a03b3d8b6b6d05eaf5cc1dac8d2ea1236,ARCH-FN-SYS-005,thekim123
+FN-011,function,검토 필수 아님,false,02d8167505d68679e0bc6530568e1a0d9ac2ac8012d2075bc69654f603d4a576,ARCH-FN-SYS-006,thekim123
+FN-012,function,검토 필수 아님,false,5dccb576149f2602e3f0d4034094d94c2f932a8e8f09b4a659432404befa7388,ARCH-FN-SYS-006,thekim123
+FN-013,function,검토 필수 아님,false,6f025953e0aaacac68656e13a97726fa4d97cee3beab9239afd134bc405405db,ARCH-FN-SYS-006,thekim123
+FN-014,function,안전 유형 요구사항 인용,true,f27c3157e0fa140b3e8a6416d961ffaaf78517563f946459fa1bc9f6b019f763,ARCH-FN-SYS-006,thekim123
+FN-015,function,안전 유형 요구사항 인용,true,c4a81217f185c893000e83a1da5ef8ddb94ae7c3e95fee5a12c41c6f8a4402b8,ARCH-FN-SYS-006,thekim123
+FN-016,function,검토 필수 아님,false,1158aeecf9f82b722eb8285a224c0555ecc63f85821f45e1b31e86f06aef18bd,ARCH-FN-SYS-006,thekim123
+FN-017,function,검토 필수 아님,false,6df9d0584783dd65e5f54231cfbd69ac641ffaa519c23fe4205eed8d19e0bb84,ARCH-FN-SYS-007,thekim123
+FN-018,function,검토 필수 아님,false,20f2139b3a91335a8f9751ae18780475a630f1f9634fc25c6661f1ca6b244492,ARCH-FN-SYS-007,thekim123
+FN-019,function,검토 필수 아님,false,94a3e4b06dd0058ebbc7190df1f82b3a7911e7fe038a0feb1952741b9d6af7a9,ARCH-FN-SYS-008,thekim123
+FN-020,function,검토 필수 아님,false,ee9169c6f666641e7a0e37cbbb95c98d6753c52e8284b0f8c093655ac2bcb5a9,ARCH-FN-SYS-008,thekim123
+FN-021,function,검토 필수 아님,false,0f44631fac5af81885de525a188d02bea8fd608936f2979911506e969f06f884,ARCH-FN-SYS-008,thekim123
+FN-022,function,검토 필수 아님,false,650b6897848bc0aaede9bd8128845bed82644164821af1673b65132e3eab7088,ARCH-FN-SYS-009,thekim123
+FN-023,function,검토 필수 아님,false,171c5c603cf817ab1f07f4e7658c0d9090d0601d1122db171637e8be0f87f818,ARCH-FN-SYS-009,thekim123
+FN-024,function,검토 필수 아님,false,08a9824c028a2ba61ffcd16e0a8dbde7e10d55ffeb6d5a055d43bb3c66064e33,ARCH-FN-SYS-009,thekim123
+FN-026,function,안전 유형 요구사항 인용,true,1c1375e0827f97c2f50e5746888fe589be8edb78d2604b157b079c863d98ea13,ARCH-FN-SYS-009,thekim123
+FN-027,function,검토 필수 아님,false,61dab938624268d8564a73d3bece5e497bffa383362fde65a16aabe73430d0d0,ARCH-FN-SYS-009,thekim123
+FN-028,function,검토 필수 아님,false,f518ee6d852dde04d17c2d832b27dc6a60c0d2d742bc1e33608142a6e1438b7d,ARCH-FN-SYS-009,thekim123
+FN-029,function,검토 필수 아님,false,4dd1c4e8b71a3cefb041750304c1e7e8626468a5e6a7cd93c1430fb252499b36,ARCH-FN-SYS-010,thekim123
+FN-030,function,안전 유형 요구사항 인용,true,6ee931228dca13e3ffeec8e314b6c4556547b0ff17f928cfdada7fc47093fd35,ARCH-FN-SYS-010,thekim123
+FN-031,function,검토 필수 아님,false,eb082f1b82d2e75d9c37f1dbdf2c72698581cecbbf6f100fb4149389e3ef98ea,ARCH-FN-SYS-010,thekim123
+FN-032,function,검토 필수 아님,false,b898e1f0119ee9aded9050d437f81b9394f6ee279f4c5d628e9a6ffb774a213a,ARCH-FN-SYS-011,thekim123
+FN-033,function,검토 필수 아님,false,e1539551881a5fae4b0c25c2c648cec09ffab56f042dc42a8d830b503b54bd3e,ARCH-FN-SYS-011,thekim123
+FN-034,function,검토 필수 아님,false,2ce7820a9d89b95d1d7a10b0af83d6d50019dacb08b7765c795ba1b4685ee47a,ARCH-FN-SYS-011,thekim123
+FN-035,function,검토 필수 아님,false,151ab61dd2e635833376c9b795f5e683eb79fbef69b179d3fe665c5633bf8f43,ARCH-FN-SYS-012,thekim123
+FN-036,function,검토 필수 아님,false,b0dc4ae95e8d44cf208771ccc9d3ac9f9e93908c1b966d031ba1a26c360725bf,ARCH-FN-SYS-012,thekim123
+FN-037,function,검토 필수 아님,false,4ca1c7c02d75a11185746747f5d825a43432b234aba5e081ca7b25b210d94e3a,ARCH-FN-SYS-012,thekim123
+FN-038,function,검토 필수 아님,false,fb9ce18537a032f76a871a8bff3e1e1b40810a807a5fb07b7eb1f063940a1ae9,ARCH-FN-SYS-012,thekim123
+FN-039,function,검토 필수 아님,false,c42a0b16ad70278f9c276b280719e7d898589183f645277ea57e71b6d92c46a0,ARCH-FN-SYS-004,thekim123
+FN-040,function,검토 필수 아님,false,1c5f6c5951471499d2a069e6f02e2f22ae567c94537f806c33f92f7f7753265b,ARCH-FN-SYS-004,thekim123
+FN-041,function,검토 필수 아님,false,ed7516f7b882fe1e60a3af0651e719871444fd3d697907e5f0fedbc83ee3b762,ARCH-FN-SYS-006,thekim123
+FN-042,function,검토 필수 아님,false,e18d8bfd13a616a1f6b187e0a7adac3de5ad046bc62b5e8cb3a19a50e372205b,ARCH-FN-SYS-007,thekim123
+FN-044,function,검토 필수 아님,false,6fe8e2a91b3f392a89dbcce387a2d07a39d4e74b28ab807c3d4ebbd8c2d3f164,ARCH-FN-SYS-003,thekim123
+FN-045,function,검토 필수 아님,false,081334841863d67a3e17746e67857bd26a722bfe26f287f52304fca1d93fffad,ARCH-FN-SYS-010,thekim123
+FN-046,function,검토 필수 아님,false,d6773c30a982520a10eefaadfacfff16d08e6b5ae4c924a0f3538d5c4b5bed6e,ARCH-FN-SYS-002,thekim123
+FN-047,function,검토 필수 아님,false,c6a34d331409678917bc2f740e98ce4cd6bdf41bdca7939853dd6534175bea8d,ARCH-FN-SYS-006,thekim123
+FN-048,function,검토 필수 아님,false,40e8761456f85c8d616261b32014d25413fe5a8d1aba61580010801ef8d366a7,ARCH-FN-SYS-011,thekim123
+LC-01,component,안전 유형 요구사항 인용,true,124ef947be847096e5d77f93c529f0b9b9c9c7dd44fc574e5407af4a8dcba304,ARCH-LC,thekim123
+LC-02,component,안전 유형 요구사항 인용,true,11a1b5b0b9a842404f53b386e3750d991f78dee0ce3e1b20e9cf0d383c4d8e06,ARCH-LC,thekim123
+LC-03,component,검토 필수 아님,false,aa95347fc1725c61f38d31bb277006eb676508fc420d5bddce6705c27c63f2e0,ARCH-LC,thekim123
+LC-04,component,안전 유형 요구사항 인용,true,b7af76c415d4097995c6e667904df331eff0625c8f56a26318e0ad861a7c0800,ARCH-LC,thekim123
+LC-05,component,검토 필수 아님,false,d69b0efbd285313b9b167f9cac0d520a52da4c981a852ecd8ce30fccb76d8d2d,ARCH-LC,thekim123
+TR-01,transition,코드로 그대로 옮겨지는 전이,true,1c0bb16f79c39a1398f2c111c262a0f86e362402599d37b8efee6d135e8e29d2,MODEL-TR-PAD,thekim123
+TR-02,transition,안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,3b55cbe30f702ed2ed0b000298b5135631b1f38aa9f853f459a4dc74e181a7b2,MODEL-TR-PAD,thekim123
+TR-03,transition,코드로 그대로 옮겨지는 전이,true,e693436f83101cc3e4cc2ba750b04206d9a663aeb51b31f8cf2876926b4fa385,MODEL-TR-PAD,thekim123
+TR-04,transition,코드로 그대로 옮겨지는 전이,true,275738db1904cc009c24b747b974594c9e16a2562f644740d27e71ac4e871a8b,MODEL-TR-PAD,thekim123
+TR-05,transition,안전 필수 전이; 안전 상태로 가는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,e4382b81f2631627495700ee241eb87ef03b8a7add3ec474814aacc7779c244d,MODEL-TR-BOOST,thekim123
+TR-06,transition,안전 필수 전이; 안전 상태로 가는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,47126232b4ef7521dadc9ec4ccce71d861d32a287d5a9c56bfbfc1500ab5f5c2,MODEL-TR-BOOST,thekim123
+TR-07,transition,코드로 그대로 옮겨지는 전이,true,7f48b6d5682f68a43cb6848fee5f7fa024501662e4d91a98a26d3757ad9b33fe,MODEL-TR-BOOST,thekim123
+TR-08,transition,안전 필수 전이; PYRO_CMD 를 내보내는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,1b0e0768f260e47022c148826031fd83ad04bcf0e5672aef157348c528ba35d1,MODEL-TR-BOOST,thekim123
+TR-09,transition,안전 필수 전이; 안전 상태로 가는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,1ceee67a2a0fc01716c142b2ba994aea4247c3de6137d4153ce6d5260a3fd974,MODEL-TR-COAST,thekim123
+TR-10,transition,안전 필수 전이; 안전 상태로 가는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,f1edf49d29faf39f6785210a04d27d24b536b4ceb307f84b086acbf1ee5358ac,MODEL-TR-COAST,thekim123
+TR-11,transition,안전 필수 전이; PYRO_CMD 를 내보내는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,bb786b63ebf02e23a5541b5ca8447550d325368dd3f8d5f5f56ac5f06f6328de,MODEL-TR-COAST,thekim123
+TR-12,transition,안전 필수 전이; PYRO_CMD 를 내보내는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,5eeb69042932ff48825fd31e20c998ad095e652d82b0a9fd53c0701a5bb644e2,MODEL-TR-COAST,thekim123
+TR-13,transition,안전 필수 전이; 안전 상태로 가는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,6b68738395b1991d67691fcfb3fe01c22c38407f6bf2934acdbeba71050a352c,MODEL-TR-APOGEE,thekim123
+TR-14,transition,안전 필수 전이; 안전 상태로 가는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,921c447f5cb8955b188cfe60a0f73c5a35edb27b8d1aa4e3e7eee56d75fc179c,MODEL-TR-APOGEE,thekim123
+TR-15,transition,코드로 그대로 옮겨지는 전이,true,2dca6525583617a40682b338bdacbe001451c0ca786dadf358cd7fdce7e644da,MODEL-TR-APOGEE,thekim123
+TR-16,transition,안전 필수 전이; 안전 상태로 가는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,c54111cf82063c9d00426a55c1ab57b9860f31812f3ad0e1662df99274be0292,MODEL-TR-DESCENT,thekim123
+TR-17,transition,안전 필수 전이; 안전 상태로 가는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,b002100840448b7c9083021b62db8e047e84326cfd3dba9b7cd77f546969794c,MODEL-TR-DESCENT,thekim123
+TR-18,transition,코드로 그대로 옮겨지는 전이,true,b74b370dc1834aa0f3c5611d0a4cf90ab77a3b0674487b5fd4434e9e719fc369,MODEL-TR-DESCENT,thekim123
+TR-19,transition,안전 필수 전이; 안전 상태로 가는 전이; PYRO_CMD 를 내보내는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,96b9c48f2f657d200bc0ae1f5e008b454d440ea916594669f16f03b34008af24,MODEL-TR-SAFE,thekim123
+TR-20,transition,코드로 그대로 옮겨지는 전이,true,155c0a0714c177abf98f266b8f391b7ec03855bad79f8fc80a942135c6824c18,MODEL-TR-SAFE,thekim123
+IMU_DATA,message,검토 필수 아님,false,11b2efc6eabe2d63aacb22545fea859bf573e75ebb5a327dd690c9d2740f43f9,DESIGN-MSG-IMU_DATA,thekim123
+BARO_DATA,message,검토 필수 아님,false,1c880e6a16decc5024eff58b6d1ca3e02eb7053fa92d3dc77867d39275b01ff2,DESIGN-MSG-BARO_DATA,thekim123
+GNSS_DATA,message,검토 필수 아님,false,2d50941fdd081a2d6295b084e6a846861ecfa37d4887cd79710a23d92c4fe20f,DESIGN-MSG-GNSS_DATA,thekim123
+BATT_DATA,message,검토 필수 아님,false,1997b74a9ef2343d37b5ecae097053c37aa90d43993f0d3eb1ac2197b1d2aec0,DESIGN-MSG-BATT_DATA,thekim123
+GND_CMD,message,검토 필수 아님,false,731ef21a93af2c9a5bc70e9833f6ab75338ad98e819813a51c3cf9052af94ce7,DESIGN-MSG-GND_CMD,thekim123
+PYRO_CMD,message,검토 필수 아님,false,e8ad6630fbeeb4748f22620667d1e18f00f0f8ac917c11190fbd3ff17c9f2e7f,DESIGN-MSG-PYRO_CMD,thekim123
+STATE_EVT,message,검토 필수 아님,false,7584e48f1a35982ee4ab42313b6d54ac2292080c629486bb154f291c46028c18,DESIGN-MSG-STATE_EVT,thekim123
+FAULT_EVT,message,검토 필수 아님,false,434329c4e5f706562b67d2c8b7c8709f03a904c54028be9dbec0c42a4ea180d8,DESIGN-MSG-FAULT_EVT,thekim123
+TELEMETRY,message,검토 필수 아님,false,5f18fe5c59b5396ac9117d1ea7d3c2a891121e19b3de130c15fe572a12ce23ad,DESIGN-MSG-TELEMETRY,thekim123
+BEACON,message,검토 필수 아님,false,9a903a4e7b1ab0f3fe631d3c3d7e6b426d453776c27bf9db33d912fbd35eb63a,DESIGN-MSG-BEACON,thekim123

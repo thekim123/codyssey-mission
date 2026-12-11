@@ -1,0 +1,25 @@
+# 사람 검토 정책 (요구사항 11). 범위는 직접 정했다. 이유는 docs/REVIEW_PROCEDURE.md.
+#
+# rules 는 검토 필수 조건이다. 산출물이 조건 하나라도 맞으면 required 가 true 이고,
+# 맞은 조건의 reason 을 모두 review_queue.csv 의 reason 열에 적는다.
+# when 의 뜻
+#   safety_critical   전이의 safety_critical 이 true
+#   to_safety_state   전이의 도착 상태가 안전 상태(state_model.json 의 safety)
+#   emits_pyro        전이의 동작이 PYRO_CMD 를 내보냄
+#   cites_safety_req  req_ids 에 안전 유형(type 이 safety) 요구사항이 있음
+#   always            그 종류 전부
+rules:
+  - {artifact_type: [transition], when: safety_critical, reason: 안전 필수 전이}
+  - {artifact_type: [transition], when: to_safety_state, reason: 안전 상태로 가는 전이}
+  - {artifact_type: [transition], when: emits_pyro, reason: PYRO_CMD 를 내보내는 전이}
+  - {artifact_type: [function, component, transition], when: cites_safety_req, reason: 안전 유형 요구사항 인용}
+  # 미션 최소 범위에 더한 것. 전이는 코드 생성기가 그대로 코드로 옮기므로 전부 검토한다.
+  # 안전 유형을 인용하지 않는 TR-03 에서도 결함(SRS-006 의 ARM_REJECTED 누락)이 나왔다.
+  - {artifact_type: [transition], when: always, reason: 코드로 그대로 옮겨지는 전이}
+# message 는 검토 필수에 넣지 않는다. 생산자와 소비자를 코드가 인터페이스 명세, 논리 아키텍처와 대조해 통과한 것만 남는다.
+not_required_reason: 검토 필수 아님
+
+# 검토자 규칙. true 이면 검토자가 그 산출물을 만든 호출의 실행자(operator)와 같을 때 그 검토를 invalid 로 올린다.
+# 이 저장소는 한 사람이 진행하므로 false 로 둔다. 독립 검토가 아니라는 한계는 docs/REVIEW_PROCEDURE.md 에 적는다.
+# 팀으로 진행하면 true 로 바꾼다.
+reviewer_must_differ: false
