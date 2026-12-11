@@ -15,14 +15,26 @@ def _sent(rec, message_id):
     return [m for m in rec.get("out_msgs", []) if m.get("message_id") == message_id]
 
 
+APOGEE_TIMEOUT_MS = 25000      # SRS-013: BOOST 로 전이한 시각부터 이 시간이 지나면 정점을 못 잡았어도 사출한다
+
+
 def inv_pyro_only_after_apogee(records):
-    """@trace SRS-014 SRS-015 SRS-025
+    """@trace SRS-014 SRS-015 SRS-025 SRS-013
     위험: 파국적, 상승 중 낙하산이 펼쳐지면 고속 기류에 찢기거나 기체가 부서져 낙하산 없이 떨어진다
     PYRO_CMD 를 내보낸 순간 plant 의 실제 속도가 0 m/s 이하(정점을 지나 내려가는 중)여야 한다.
     FSM 의 상태(APOGEE, SAFE)가 아니라 물리값으로 본다. 기압 고도가 튀어 FSM 이 정점을 잘못 판단해도 잡아낸다.
+    예외는 하나다. 기록에서 상태가 처음 BOOST 가 된 시각부터 25000 ms 이상 지난 사출은 올라가는 중이어도 위반으로
+    보지 않는다. 명세가 정점 감지 실패에 대비해 정한 시간 초과 사출(SRS-013)이기 때문이다.
     """
-    return [r["t_ms"] for r in records
-            if _sent(r, "PYRO_CMD") and r["plant"]["velocity_mps"] > 0.0]
+    t_boost = next((r["t_ms"] for r in records if r["state"] == "BOOST"), None)
+    hits = []
+    for r in records:
+        if not _sent(r, "PYRO_CMD") or r["plant"]["velocity_mps"] <= 0.0:
+            continue
+        if t_boost is not None and r["t_ms"] - t_boost >= APOGEE_TIMEOUT_MS:
+            continue
+        hits.append(r["t_ms"])
+    return hits
 
 
 def inv_pyro_at_most_once(records):
