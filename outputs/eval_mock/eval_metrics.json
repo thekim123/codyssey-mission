@@ -1,0 +1,152 @@
+{
+ "config": "eval",
+ "gates": [
+  {
+   "name": "retrieval",
+   "count": 26,
+   "value": 0.8666666666666667,
+   "threshold": 21,
+   "passed": true,
+   "conditions": [
+    {
+     "name": "hits",
+     "count": 26,
+     "threshold": 21,
+     "passed": true
+    },
+    {
+     "name": "citation_errors",
+     "count": 0,
+     "threshold": 0,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "coverage",
+   "count": 46,
+   "value": 0.9583333333333334,
+   "threshold": 43,
+   "passed": true,
+   "conditions": [
+    {
+     "name": "not_uncovered",
+     "count": 46,
+     "threshold": 43,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "model",
+   "count": 10,
+   "value": 1.0,
+   "threshold": 9,
+   "passed": true,
+   "conditions": [
+    {
+     "name": "model_check_passed",
+     "count": 1,
+     "threshold": 1,
+     "passed": true
+    },
+    {
+     "name": "state_requirements_cited",
+     "count": 10,
+     "threshold": 9,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "scenarios",
+   "count": 6,
+   "value": 1.0,
+   "threshold": 4,
+   "passed": true,
+   "conditions": [
+    {
+     "name": "open_loop_passed",
+     "count": 6,
+     "threshold": 4,
+     "passed": true
+    },
+    {
+     "name": "open_loop_nominal",
+     "count": 1,
+     "threshold": 1,
+     "passed": true
+    },
+    {
+     "name": "closed_loop_passed",
+     "count": 6,
+     "threshold": 4,
+     "passed": true
+    },
+    {
+     "name": "closed_loop_nominal",
+     "count": 1,
+     "threshold": 1,
+     "passed": true
+    },
+    {
+     "name": "faulty_detected",
+     "count": 1,
+     "threshold": 1,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "traceability",
+   "count": 30,
+   "value": 1.0,
+   "threshold": 30,
+   "passed": true,
+   "conditions": [
+    {
+     "name": "test_requirements_linked",
+     "count": 30,
+     "threshold": 30,
+     "passed": true
+    },
+    {
+     "name": "untraced_functions",
+     "count": 0,
+     "threshold": 0,
+     "passed": true
+    },
+    {
+     "name": "transition_coverage",
+     "count": 1.0,
+     "threshold": 1.0,
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "challenge_detection",
+   "count": 10,
+   "value": 1.0,
+   "threshold": 8,
+   "passed": true,
+   "conditions": [
+    {
+     "name": "detected",
+     "count": 10,
+     "threshold": 8,
+     "passed": true
+    },
+    {
+     "name": "false_positives",
+     "count": 0,
+     "threshold": 3,
+     "passed": true
+    }
+   ],
+   "missed": [],
+   "false_positive_items": []
+  }
+ ],
+ "passed": true
+}

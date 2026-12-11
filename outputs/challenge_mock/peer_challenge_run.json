@@ -1,0 +1,50 @@
+{
+ "code_changed": false,
+ "base_check_summary": {
+  "requirements": 48,
+  "linked": 45,
+  "uncovered": 3,
+  "unrefined": 4,
+  "conflicts": 3,
+  "interface_mismatches": 3
+ },
+ "challenge_check_summary": {
+  "requirements": 48,
+  "linked": 45,
+  "uncovered": 3,
+  "unrefined": 4,
+  "conflicts": 3,
+  "interface_mismatches": 3
+ },
+ "summary_deltas": {
+  "requirements": 0,
+  "linked": 0,
+  "uncovered": 0,
+  "unrefined": 0,
+  "conflicts": 0,
+  "interface_mismatches": 0
+ },
+ "challenge": "spec_patch:eval_data/challenge_mock",
+ "patched_files": [
+  "software_requirements.csv"
+ ],
+ "parse_passed": true,
+ "changed_requirements": [
+  "SRS-006",
+  "SRS-009"
+ ],
+ "appeared": {
+  "conflicts": [
+   "SRS-005 / SRS-006 (BATT_DATA.voltage_v)"
+  ],
+  "unrefined_requirements": [],
+  "interface_mismatches": []
+ },
+ "disappeared": {
+  "conflicts": [
+   "SRS-008 / SRS-009 (IMU_DATA.accel_z)"
+  ],
+  "unrefined_requirements": [],
+  "interface_mismatches": []
+ }
+}

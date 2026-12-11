@@ -1,0 +1,61 @@
+{
+ "input": "outputs/challenge_mock/spec_pkg",
+ "counts": {
+  "con": 12,
+  "sys": 16,
+  "srs": 48,
+  "messages": 10,
+  "sensors": 4
+ },
+ "checks": [
+  {
+   "name": "파일 읽힘",
+   "passed": true,
+   "detail": "5개 모두 읽힘",
+   "items": []
+  },
+  {
+   "name": "ID 고유성",
+   "passed": true,
+   "detail": "중복 0개",
+   "items": []
+  },
+  {
+   "name": "부모 연결",
+   "passed": true,
+   "detail": "존재하지 않는 부모 0개",
+   "items": []
+  },
+  {
+   "name": "type 값",
+   "passed": true,
+   "detail": "다섯 가지 이외의 값 0개",
+   "items": []
+  },
+  {
+   "name": "verify_method 값",
+   "passed": true,
+   "detail": "세 가지 이외의 값 0개",
+   "items": []
+  },
+  {
+   "name": "메시지 필드",
+   "passed": true,
+   "detail": "단위나 범위가 없는 필드 0개",
+   "items": []
+  },
+  {
+   "name": "센서 주기",
+   "passed": true,
+   "detail": "프레임 주기의 정수배가 아닌 센서 0개",
+   "items": []
+  },
+  {
+   "name": "counts",
+   "passed": true,
+   "detail": "con=12 sys=16 srs=48 messages=10 sensors=4",
+   "items": []
+  }
+ ],
+ "passed": true
+}
