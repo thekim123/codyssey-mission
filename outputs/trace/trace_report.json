@@ -1,0 +1,66 @@
+{
+ "summary": {
+  "requirements": 48,
+  "linked": 46,
+  "uncovered": 2,
+  "unrefined": 4,
+  "conflicts": 3,
+  "interface_mismatches": 3
+ },
+ "uncovered_requirements": [
+  "SRS-002",
+  "SRS-043"
+ ],
+ "unrefined_requirements": [
+  "SYS-013",
+  "SYS-014",
+  "SYS-015",
+  "SYS-016"
+ ],
+ "conflicts": [
+  {
+   "req_a": "SRS-005",
+   "req_b": "SRS-044",
+   "parameter": "GNSS_DATA.fix",
+   "value_a": 3,
+   "value_b": 2
+  },
+  {
+   "req_a": "SRS-008",
+   "req_b": "SRS-009",
+   "parameter": "IMU_DATA.accel_z",
+   "value_a": 30,
+   "value_b": 25
+  },
+  {
+   "req_a": "SRS-029",
+   "req_b": "SRS-030",
+   "parameter": "BATT_DATA.voltage_v",
+   "value_a": 6.6,
+   "value_b": 6.8
+  }
+ ],
+ "interface_mismatches": [
+  {
+   "message_id": "BARO_DATA",
+   "field": "altitude_m",
+   "source_a": "interfaces.yaml",
+   "source_b": "SRS-042",
+   "detail": "범위 [0, 5000] 와 [-500, 12000]"
+  },
+  {
+   "message_id": "IMU_DATA",
+   "field": "accel_z",
+   "source_a": "interfaces.yaml",
+   "source_b": "SRS-040",
+   "detail": "단위 m/s^2 와 g"
+  },
+  {
+   "message_id": "TELEMETRY",
+   "field": "batt_v",
+   "source_a": "interfaces.yaml",
+   "source_b": "SRS-048",
+   "detail": "단위 V 와 mV"
+  }
+ ]
+}

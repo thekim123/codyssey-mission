@@ -1,0 +1,8 @@
+error_id,artifact_id,error_type,evidence,detected_by
+ERR-001,Q-DEV-27,검색 실패,"정답 SRS-010 가 상위 5개에 없음 (검색 결과: CH-CON-004, CH-CON-007, CH-CON-005, CH-SRS-014, CH-SRS-001)",rule
+ERR-002,Q-DEV-28,검색 실패,"정답 SRS-012 가 상위 5개에 없음 (검색 결과: CH-SRS-007, CH-CON-003, CH-CON-002, CH-CON-001, CH-SRS-002)",rule
+ERR-003,Q-DEV-29,검색 실패,"정답 SRS-018 가 상위 5개에 없음 (검색 결과: CH-SRS-028, CH-SRS-038, CH-CON-005, CH-SRS-037, CH-CON-003)",rule
+ERR-004,Q-DEV-30,검색 실패,"정답 SRS-029 가 상위 5개에 없음 (검색 결과: CH-CON-009, CH-SYS-010, CH-SYS-001, CH-SYS-002, CH-SRS-014)",rule
+ERR-005,SRS-002,요구사항 누락,"function 요구사항을 인용한 기능, 구성요소, 전이가 없음",rule
+ERR-006,SRS-025,요구사항 누락,"safety 요구사항을 인용한 기능, 구성요소, 전이가 없음",rule
+ERR-007,SRS-043,요구사항 누락,"interface 요구사항을 인용한 기능, 구성요소, 전이가 없음",rule
