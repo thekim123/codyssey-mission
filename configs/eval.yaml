@@ -1,0 +1,42 @@
+# 평가용 자료로 평가 게이트를 계산한다 (요구사항 10). eval_data/ 는 평가자가 넣고 저장소에는 없다.
+#   python -m aveval.evaluate --config configs/eval.yaml --output outputs/eval
+# 변형 명세 실행 (요구사항 12). 게이트를 계산하지 않고 명세 수준의 세 목록만 다시 만든다.
+#   python -m aveval.evaluate --config configs/eval.yaml --output outputs/challenge --challenge spec_patch:<변형 폴더>
+name: eval
+
+queries: eval_data/queries_eval.jsonl
+scenarios: eval_data/scenarios_eval
+plant_scenarios: eval_data/plant_eval/plant_scenarios.json   # 같은 폴더의 faulty_fsm.py 를 결함 변형으로 쓴다
+answer_key: eval_data/answer_key.json                        # 심은 문제의 정답표
+
+artifacts:
+  plant: plant
+  index: outputs/index
+  model: outputs/model
+  codegen: generated
+  tests: generated_tests
+  trace: outputs/trace
+
+top_k: 5
+
+# 게이트 기준 (평가 게이트 표, eval 에서 달라지는 것은 retrieval_hits, open_loop_passed, closed_loop_passed)
+thresholds:
+  retrieval_hits: 21
+  citation_errors: 0
+  coverage: 43
+  state_requirements: 9
+  open_loop_passed: 4
+  closed_loop_passed: 4
+  test_requirements: 30
+  untraced_functions: 0
+  transition_coverage: 1.0
+  challenge_detected: 8            # 심은 문제 10건 중
+  challenge_false_positives: 3     # 이하
+
+# 변형 명세 실행이 읽는 것
+challenge:
+  spec_pkg: spec_pkg               # 변형 폴더의 파일이 이 폴더의 같은 이름 파일을 덮어쓴다
+  base_spec: outputs/spec          # 기본 실행의 구조화 명세
+  arch: outputs/arch               # 기본 실행과 같은 논리 아키텍처
+  base_run: outputs/eval           # 기본 eval 실행의 eval_run.json 이 있는 폴더 (code_changed 판정)
+  code_dirs: [avspec, avagent, avtrace, avreview, avmbd, aveval]

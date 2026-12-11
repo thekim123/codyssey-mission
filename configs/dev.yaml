@@ -1,0 +1,32 @@
+# 개발용 자료로 평가 게이트를 계산한다 (요구사항 10).
+#   python -m aveval.evaluate --config configs/dev.yaml --output outputs/dev
+name: dev
+
+# 평가 자료 (이 실행이 읽는 질의, 시나리오, plant 시나리오와 결함 변형)
+queries: data/queries_dev.jsonl
+scenarios: data/scenarios_dev
+plant_scenarios: plant/plant_scenarios.json      # 같은 폴더의 faulty_fsm.py 를 결함 변형으로 쓴다
+answer_key: null                                 # dev 에는 challenge_detection 게이트가 없다
+
+# 파이프라인 산출물 (앞 단계의 명령어가 만든 것을 읽는다)
+artifacts:
+  plant: plant
+  index: outputs/index
+  model: outputs/model
+  codegen: generated
+  tests: generated_tests
+  trace: outputs/trace
+
+top_k: 5
+
+# 게이트 기준 (출력 규격 요구사항 10 의 평가 게이트 표, dev 열)
+thresholds:
+  retrieval_hits: 24               # 질의 30개 중
+  citation_errors: 0               # 현재 산출물의 인용 추론 오류(rule)
+  coverage: 43                     # 소프트웨어 요구사항 48개 중 uncovered 가 아닌 수
+  state_requirements: 9            # 상태 요구사항 10개 중 인용된 수
+  open_loop_passed: 5              # 열린 고리 시나리오 6개 중
+  closed_loop_passed: 5            # plant 시나리오 6개 중
+  test_requirements: 30            # 시험 대상 요구사항 가운데 시험에 연결된 수
+  untraced_functions: 0            # 생성 함수 가운데 @trace 가 없는 수
+  transition_coverage: 1.0
