@@ -74,6 +74,7 @@ SEMANTICS = {
     "run": "run 의 연속 개수는 그 메시지 종류의 표본만 세고, 조건을 만족하지 않는 같은 종류 표본에서 0, "
            "상태가 바뀌면 0 에서 다시 센다. prev 는 상태와 관계없이 바로 앞에 받은 같은 종류 표본이며 없으면 거짓이다",
     "since_last": "지금 메시지로 마지막 수신 시각을 갱신하기 전의 값과 비교한다",
+    "last": "그 메시지를 한 번도 받지 않았으면 last 부품은 비교 연산자와 관계없이 거짓이다",
     "self_loop": "from 과 to 가 같은 전이는 상태 변경이 아니다. STATE_EVT 를 내보내지 않고 연속 개수도 유지한다",
     "guard": "guard 문자열은 guard_terms 를 ' and ' 로 이은 것이며, 빈 목록이면 'true' 이다",
     "action": "action 문자열은 actions 를 '; ' 로 이은 것이며, 빈 목록이면 'none' 이다",
@@ -268,6 +269,37 @@ def accept_transitions(raw_list, state, call_id, retrieved, chunk_ref, req_known
     return accepted
 
 
+def apply_fixes(transitions, fixes, retrieved_by_call, chunk_ref, req_known, messages, states):
+    """사람이 정한 수정 목록을 적용한다. (전이 목록, 적용 기록)을 돌려주고, 맞지 않는 수정은 LlmError 로 알린다."""
+    applied = []
+    for fix in fixes:
+        removed = []
+        for target in fix.get("remove", []):
+            hit = [t for t in transitions
+                   if (t["from"], t["event"], t["guard"]) == (target["from"], target["event"], target["guard"])]
+            if len(hit) != 1:
+                raise LlmError(f"{fix['id']}: 없앨 전이를 찾지 못함 ({target['from']} {target['event']} {target['guard']!r}). "
+                               "모델이 바뀌었으면 수정 목록을 다시 정한다")
+            removed.append(hit[0])
+            transitions = [t for t in transitions if t is not hit[0]]
+        calls = sorted({t["call_id"] for t in removed})
+        if fix.get("add") and len(calls) != 1:
+            raise LlmError(f"{fix['id']}: 넣을 전이가 물려받을 호출이 하나가 아님 ({calls})")
+        for raw in fix.get("add", []):
+            raw = {**raw, "evidence_chunks": sorted({c for t in removed for c in t["evidence_chunks"]})}
+            from_state = raw.pop("from")
+            rejected = []
+            got = accept_transitions([raw], from_state, calls[0], retrieved_by_call[calls[0]], chunk_ref, req_known,
+                                     messages, states, rejected)
+            if rejected:
+                raise LlmError(f"{fix['id']}: 넣을 전이가 검사에 걸림 ({rejected[0]['reason']})")
+            transitions.append({**got[0], "fix_id": fix["id"]})
+        applied.append({"id": fix["id"], "review": fix.get("review"), "reason": fix.get("reason", ""),
+                        "removed": [{"from": t["from"], "event": t["event"], "guard": t["guard"]} for t in removed],
+                        "added": len(fix.get("add", []))})
+    return transitions, applied
+
+
 def assign_ids(transitions, states):
     order = {s: i for i, s in enumerate(states)}
     transitions.sort(key=lambda t: (order[t["from"]], t["priority"], order[t["to"]], t["event"], t["guard"]))
@@ -329,7 +361,7 @@ def retrieve(index, state, scfg, chunk_by_ref):
     return found
 
 
-def generate(config, index_dir, spec_dir, arch_dir, spec_pkg, report, mode, cache_dir):
+def generate(config, index_dir, spec_dir, arch_dir, spec_pkg, report, mode, cache_dir, fixes_path=None):
     scfg = config["statemodel"]
     index = TfidfIndex.load(index_dir)
     requirements = read_jsonl(Path(spec_dir) / "requirements.jsonl")
@@ -345,7 +377,7 @@ def generate(config, index_dir, spec_dir, arch_dir, spec_pkg, report, mode, cach
     chunk_by_ref = {c["ref_id"]: c["chunk_id"] for c in index.chunks}
     req_known = {r["id"] for r in requirements}
     schema = response_schema(states, sorted(messages) + ["ANY"])
-    log_rows, rejected, schema_rejects, transitions = [], [], [], []
+    log_rows, rejected, schema_rejects, transitions, retrieved_by_call = [], [], [], [], {}
 
     for state in states:
         if state in scfg["terminal"]:
@@ -354,6 +386,7 @@ def generate(config, index_dir, spec_dir, arch_dir, spec_pkg, report, mode, cach
         refs = {chunk_ref[c] for c in retrieved_ids}
         related = [f for f in functions if set(f["req_ids"]) & refs]
         call_id = f"MODEL-TR-{state}"
+        retrieved_by_call[call_id] = set(retrieved_ids)
         response, row, rejects = call_llm(
             call_id=call_id, purpose=f"{state} 에서 나가는 전이 생성", system=SYSTEM,
             prompt=transition_prompt(state, scfg, states, messages, [chunk_by_id[c] for c in retrieved_ids],
@@ -366,6 +399,12 @@ def generate(config, index_dir, spec_dir, arch_dir, spec_pkg, report, mode, cach
             response["transitions"], state, call_id, set(retrieved_ids), chunk_ref, req_known, messages, states,
             rejected))
 
+    fixes = []
+    if fixes_path and Path(fixes_path).exists():
+        with open(fixes_path, encoding="utf-8") as fh:
+            fixes = (yaml.safe_load(fh) or {}).get("fixes") or []
+    transitions, applied = apply_fixes(transitions, fixes, retrieved_by_call, chunk_ref, req_known, messages, states)
+
     model = {
         "initial_state": scfg["initial_state"],
         "states": [{"id": s, "terminal": s in scfg["terminal"], "safety": s in scfg["safety"]} for s in states],
@@ -373,6 +412,7 @@ def generate(config, index_dir, spec_dir, arch_dir, spec_pkg, report, mode, cach
         "semantics": SEMANTICS,
         "behaviors": BEHAVIORS,
         "conflict_decisions": decisions,
+        "applied_fixes": applied,
     }
     return model, check_model(model, requirements), log_rows, rejected, schema_rejects
 
@@ -388,12 +428,14 @@ def main(argv=None):
     ap.add_argument("--spec-pkg", default="spec_pkg")
     ap.add_argument("--report", default="docs/REPORT.md", help="충돌 해소 기록 표를 읽을 보고서")
     ap.add_argument("--cache-dir", default="llm_cache")
+    ap.add_argument("--fixes", default="configs/model_fixes.yaml", help="사람 검토 뒤 정한 수정 목록")
     args = ap.parse_args(argv)
     with open(args.config, encoding="utf-8") as fh:
         config = yaml.safe_load(fh)
     try:
         model, check, log_rows, rejected, schema_rejects = generate(
-            config, args.index, args.spec, args.arch, args.spec_pkg, args.report, args.llm, args.cache_dir)
+            config, args.index, args.spec, args.arch, args.spec_pkg, args.report, args.llm, args.cache_dir,
+            args.fixes)
     except CacheMiss as miss:
         print(f"[Fail] replay 캐시에 없는 프롬프트: call_id={miss.call_id} prompt_sha256={miss.prompt_sha256}")
         return 2
@@ -417,7 +459,8 @@ def main(argv=None):
         print(f"[{'Pass' if not check[key] else 'Fail'}] {key}={check[key]}")
     print(f"transitions={len(model['transitions'])} calls={len(log_rows)} rejected={len(rejected)} "
           f"schema_failures={len(schema_rejects)} state_requirements="
-          f"{check['state_requirements_covered']}/{check['state_requirements_total']} passed={check['passed']}")
+          f"{check['state_requirements_covered']}/{check['state_requirements_total']} "
+          f"fixes={len(model['applied_fixes'])} passed={check['passed']}")
     return 0 if check["passed"] else 1
 
 

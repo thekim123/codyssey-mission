@@ -98,10 +98,9 @@
    "to": "PAD",
    "event": "GND_CMD",
    "priority": 2,
-   "guard": "GND_CMD.cmd == ARM and last(GNSS_DATA.fix) != 3",
+   "guard": "GND_CMD.cmd == ARM",
    "guard_terms": [
-    "GND_CMD.cmd == ARM",
-    "last(GNSS_DATA.fix) != 3"
+    "GND_CMD.cmd == ARM"
    ],
    "action": "emit FAULT_EVT(code=ARM_REJECTED)",
    "actions": [
@@ -118,39 +117,11 @@
     "CH-SRS-005",
     "CH-SRS-006"
    ],
-   "safety_critical": false
+   "safety_critical": false,
+   "fix_id": "FIX-001"
   },
   {
    "id": "TR-04",
-   "call_id": "MODEL-TR-PAD",
-   "from": "PAD",
-   "to": "PAD",
-   "event": "GND_CMD",
-   "priority": 3,
-   "guard": "GND_CMD.cmd == ARM and last(BATT_DATA.voltage_v) < 7.0",
-   "guard_terms": [
-    "GND_CMD.cmd == ARM",
-    "last(BATT_DATA.voltage_v) < 7.0"
-   ],
-   "action": "emit FAULT_EVT(code=ARM_REJECTED)",
-   "actions": [
-    "emit FAULT_EVT(code=ARM_REJECTED)"
-   ],
-   "req_ids": [
-    "SRS-003",
-    "SRS-005",
-    "SRS-006"
-   ],
-   "evidence_chunks": [
-    "CH-MSG-FAULT_EVT",
-    "CH-SRS-003",
-    "CH-SRS-005",
-    "CH-SRS-006"
-   ],
-   "safety_critical": false
-  },
-  {
-   "id": "TR-05",
    "call_id": "MODEL-TR-PAD",
    "from": "PAD",
    "to": "PAD",
@@ -174,7 +145,7 @@
    "safety_critical": false
   },
   {
-   "id": "TR-06",
+   "id": "TR-05",
    "call_id": "MODEL-TR-BOOST",
    "from": "BOOST",
    "to": "SAFE",
@@ -201,7 +172,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-07",
+   "id": "TR-06",
    "call_id": "MODEL-TR-BOOST",
    "from": "BOOST",
    "to": "SAFE",
@@ -228,7 +199,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-08",
+   "id": "TR-07",
    "call_id": "MODEL-TR-BOOST",
    "from": "BOOST",
    "to": "COAST",
@@ -249,7 +220,7 @@
    "safety_critical": false
   },
   {
-   "id": "TR-09",
+   "id": "TR-08",
    "call_id": "MODEL-TR-BOOST",
    "from": "BOOST",
    "to": "APOGEE",
@@ -276,7 +247,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-10",
+   "id": "TR-09",
    "call_id": "MODEL-TR-COAST",
    "from": "COAST",
    "to": "SAFE",
@@ -303,7 +274,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-11",
+   "id": "TR-10",
    "call_id": "MODEL-TR-COAST",
    "from": "COAST",
    "to": "SAFE",
@@ -330,7 +301,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-12",
+   "id": "TR-11",
    "call_id": "MODEL-TR-COAST",
    "from": "COAST",
    "to": "APOGEE",
@@ -355,7 +326,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-13",
+   "id": "TR-12",
    "call_id": "MODEL-TR-COAST",
    "from": "COAST",
    "to": "APOGEE",
@@ -380,7 +351,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-14",
+   "id": "TR-13",
    "call_id": "MODEL-TR-APOGEE",
    "from": "APOGEE",
    "to": "SAFE",
@@ -407,7 +378,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-15",
+   "id": "TR-14",
    "call_id": "MODEL-TR-APOGEE",
    "from": "APOGEE",
    "to": "SAFE",
@@ -434,7 +405,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-16",
+   "id": "TR-15",
    "call_id": "MODEL-TR-APOGEE",
    "from": "APOGEE",
    "to": "DESCENT",
@@ -453,7 +424,7 @@
    "safety_critical": false
   },
   {
-   "id": "TR-17",
+   "id": "TR-16",
    "call_id": "MODEL-TR-DESCENT",
    "from": "DESCENT",
    "to": "SAFE",
@@ -480,7 +451,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-18",
+   "id": "TR-17",
    "call_id": "MODEL-TR-DESCENT",
    "from": "DESCENT",
    "to": "SAFE",
@@ -507,7 +478,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-19",
+   "id": "TR-18",
    "call_id": "MODEL-TR-DESCENT",
    "from": "DESCENT",
    "to": "RECOVERY",
@@ -528,7 +499,7 @@
    "safety_critical": false
   },
   {
-   "id": "TR-20",
+   "id": "TR-19",
    "call_id": "MODEL-TR-SAFE",
    "from": "SAFE",
    "to": "SAFE",
@@ -554,7 +525,7 @@
    "safety_critical": true
   },
   {
-   "id": "TR-21",
+   "id": "TR-20",
    "call_id": "MODEL-TR-SAFE",
    "from": "SAFE",
    "to": "RECOVERY",
@@ -581,6 +552,7 @@
   "order": "메시지 하나마다: 범위를 벗어난 메시지는 버린다 -> 보관 값과 연속 개수를 갱신한다 -> 현재 상태에서 event 가 이 메시지 ID 이거나 ANY 인 전이를 priority 오름차순(같으면 전이 ID 순)으로 보고 guard 가 참인 첫 전이 하나만 실행한다",
   "run": "run 의 연속 개수는 그 메시지 종류의 표본만 세고, 조건을 만족하지 않는 같은 종류 표본에서 0, 상태가 바뀌면 0 에서 다시 센다. prev 는 상태와 관계없이 바로 앞에 받은 같은 종류 표본이며 없으면 거짓이다",
   "since_last": "지금 메시지로 마지막 수신 시각을 갱신하기 전의 값과 비교한다",
+  "last": "그 메시지를 한 번도 받지 않았으면 last 부품은 비교 연산자와 관계없이 거짓이다",
   "self_loop": "from 과 to 가 같은 전이는 상태 변경이 아니다. STATE_EVT 를 내보내지 않고 연속 개수도 유지한다",
   "guard": "guard 문자열은 guard_terms 를 ' and ' 로 이은 것이며, 빈 목록이면 'true' 이다",
   "action": "action 문자열은 actions 를 '; ' 로 이은 것이며, 빈 목록이면 'none' 이다"
@@ -689,6 +661,29 @@
    ],
    "adopted": "SRS-029",
    "value": 6.6
+  }
+ ],
+ "applied_fixes": [
+  {
+   "id": "FIX-001",
+   "review": {
+    "artifact_id": "TR-03",
+    "content_sha256": "a51293d23d49525cfb21b5bb1cd11ecc9e925f0ef2bef8df8bda484ca1b389b8"
+   },
+   "reason": "GNSS_DATA 나 BATT_DATA 를 한 번도 받지 않은 상태의 ARM 은 수락(TR-01)도 거부(TR-03, TR-04)도 참이 되지 않아 SRS-006 의 ARM_REJECTED 가 나가지 않았다. 거부 사유를 하나씩 나열하지 않고, 수락 전이 다음 순서에 'ARM 이면 거부' 전이 하나를 두어 수락하지 않은 ARM 은 모두 거부되게 한다 (SRS-006 '수락하지 않으면').",
+   "removed": [
+    {
+     "from": "PAD",
+     "event": "GND_CMD",
+     "guard": "GND_CMD.cmd == ARM and last(GNSS_DATA.fix) != 3"
+    },
+    {
+     "from": "PAD",
+     "event": "GND_CMD",
+     "guard": "GND_CMD.cmd == ARM and last(BATT_DATA.voltage_v) < 7.0"
+    }
+   ],
+   "added": 1
   }
  ]
 }

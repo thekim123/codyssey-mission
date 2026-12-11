@@ -1,0 +1,28 @@
+# 상태 전이 모델 수정 목록. 사람 검토에서 reject 한 전이를 고치는 방법이다 (docs/REVIEW_PROCEDURE.md).
+# avagent.statemodel 이 LLM 출력을 검증한 뒤 이 목록을 적용한다. LLM 을 다시 부르지 않으므로 다른 전이는 바뀌지 않는다.
+#
+# remove : (from, event, guard)가 모두 같은 전이를 없앤다. 하나라도 찾지 못하면 생성이 실패한다.
+#          (LLM 출력이 바뀌어 수정이 더는 맞지 않을 때 조용히 넘어가지 않게 한다)
+# add    : 사람이 정한 전이를 넣는다. LLM 출력과 같은 부품 문법 검사와 인용 검사를 거친다.
+#          call_id 와 evidence_chunks 는 없앤 전이의 것을 물려받고, 전이에 fix_id 를 남긴다.
+fixes:
+  - id: FIX-001
+    review:                      # 이 수정을 일으킨 검토 행 (outputs/review/review_records.csv)
+      artifact_id: TR-03
+      content_sha256: a51293d23d49525cfb21b5bb1cd11ecc9e925f0ef2bef8df8bda484ca1b389b8
+    reason: >-
+      GNSS_DATA 나 BATT_DATA 를 한 번도 받지 않은 상태의 ARM 은 수락(TR-01)도 거부(TR-03, TR-04)도 참이 되지 않아
+      SRS-006 의 ARM_REJECTED 가 나가지 않았다. 거부 사유를 하나씩 나열하지 않고, 수락 전이 다음 순서에
+      'ARM 이면 거부' 전이 하나를 두어 수락하지 않은 ARM 은 모두 거부되게 한다 (SRS-006 '수락하지 않으면').
+    remove:
+      - {from: PAD, event: GND_CMD, guard: "GND_CMD.cmd == ARM and last(GNSS_DATA.fix) != 3"}
+      - {from: PAD, event: GND_CMD, guard: "GND_CMD.cmd == ARM and last(BATT_DATA.voltage_v) < 7.0"}
+    add:
+      - from: PAD
+        to: PAD
+        event: GND_CMD
+        priority: 2              # 수락 전이(priority 1) 다음, DISARM(priority 4) 앞
+        guard_terms: ["GND_CMD.cmd == ARM"]
+        actions: ["emit FAULT_EVT(code=ARM_REJECTED)"]
+        req_ids: [SRS-003, SRS-005, SRS-006]
+        safety_critical: false
