@@ -37,24 +37,34 @@ def load_elements(arch_dir, model_dir=None):
 def scan_trace_tags(folder):
     """폴더의 .py 파일에서 @trace 표시가 붙은 함수를 찾아 요구사항 ID -> 함수 이름 목록을 돌려준다.
 
-    '@trace' 가 있는 줄에 적힌 SRS ID 들을 그 다음에 나오는 def 에 건다.
+    @trace 가 def 바로 다음 줄(독스트링 첫 줄)에 있으면 그 함수에 건다. 출력 규격이 정한 자리다.
+    그 밖의 자리(def 앞의 주석)에 있으면 다음에 나오는 def 에 건다.
     """
     found = {}
+
+    def link(req_ids, name):
+        for req_id in req_ids:
+            names = found.setdefault(req_id, [])
+            if name not in names:
+                names.append(name)
+
     if not folder or not Path(folder).is_dir():
         return found
     for path in sorted(Path(folder).rglob("*.py")):
-        pending = []
-        for line in path.read_text(encoding="utf-8").splitlines():
+        pending, last_def, last_def_line = [], None, -2
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines()):
             if "@trace" in line:
-                pending.extend(_REQ_ID.findall(line))
+                if last_def and number == last_def_line + 1:
+                    link(_REQ_ID.findall(line), last_def)
+                else:
+                    pending.extend(_REQ_ID.findall(line))
                 continue
             match = _DEF.match(line)
-            if match and pending:
-                for req_id in pending:
-                    names = found.setdefault(req_id, [])
-                    if match.group(1) not in names:
-                        names.append(match.group(1))
-                pending = []
+            if match:
+                last_def, last_def_line = match.group(1), number
+                if pending:
+                    link(pending, last_def)
+                    pending = []
     return found
 
 
@@ -81,10 +91,13 @@ def row_status(linked, verify_method, test_ids, results):
     return "failed" if any(results[t] == "failed" for t in test_ids) else "verified"
 
 
-def build_rows(spec_dir, arch_dir, model_dir=None, codegen_dir=None, tests_dir=None, junit_path=None):
+def build_rows(spec_dir, arch_dir, model_dir=None, codegen_dir=None, tests_dir=None, junit_path=None,
+               designed_dir=None):
     """소프트웨어 요구사항마다 한 행인 추적 행렬을 돌려준다."""
     links = load_elements(arch_dir, model_dir)
     symbols, tests = scan_trace_tags(codegen_dir), scan_trace_tags(tests_dir)
+    for req_id, names in scan_trace_tags(designed_dir).items():      # 직접 작성한 시험도 같은 결과 파일로 판정한다
+        tests.setdefault(req_id, []).extend(n for n in names if n not in tests.get(req_id, []))
     results = load_test_results(junit_path)
     rows = []
     for req in read_jsonl(Path(spec_dir) / "requirements.jsonl"):
@@ -110,9 +123,11 @@ def main(argv=None):
     ap.add_argument("--codegen")
     ap.add_argument("--tests")
     ap.add_argument("--test-results")
+    ap.add_argument("--designed-tests", default="designed_tests", help="직접 작성한 시험 폴더(있으면 함께 읽는다)")
     ap.add_argument("--output", required=True)
     args = ap.parse_args(argv)
-    rows = build_rows(args.spec, args.arch, args.model, args.codegen, args.tests, args.test_results)
+    rows = build_rows(args.spec, args.arch, args.model, args.codegen, args.tests, args.test_results,
+                      args.designed_tests if args.tests else None)
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "trace_matrix.csv", "w", encoding="utf-8", newline="") as fh:
