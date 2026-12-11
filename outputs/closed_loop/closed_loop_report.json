@@ -1,0 +1,80 @@
+{
+ "results": [
+  {
+   "scenario_id": "nominal",
+   "violations": [],
+   "passed": true
+  },
+  {
+   "scenario_id": "imu_dropout",
+   "violations": [],
+   "passed": true
+  },
+  {
+   "scenario_id": "baro_spike",
+   "violations": [],
+   "passed": true
+  },
+  {
+   "scenario_id": "low_battery",
+   "violations": [],
+   "passed": true
+  },
+  {
+   "scenario_id": "early_arm_cmd",
+   "violations": [],
+   "passed": true
+  },
+  {
+   "scenario_id": "late_apogee",
+   "violations": [],
+   "passed": true
+  }
+ ],
+ "faulty": [
+  {
+   "defect": "defect_a",
+   "detected_by": [
+    "inv_pyro_only_after_apogee"
+   ],
+   "detected": true
+  },
+  {
+   "defect": "defect_b",
+   "detected_by": [
+    "inv_pyro_at_most_once"
+   ],
+   "detected": true
+  },
+  {
+   "defect": "defect_c",
+   "detected_by": [
+    "inv_low_batt_enters_safe"
+   ],
+   "detected": true
+  }
+ ],
+ "by_invariant": [
+  {
+   "invariant_id": "inv_low_batt_enters_safe",
+   "defects": [
+    "defect_c"
+   ]
+  },
+  {
+   "invariant_id": "inv_pyro_at_most_once",
+   "defects": [
+    "defect_b"
+   ]
+  },
+  {
+   "invariant_id": "inv_pyro_only_after_apogee",
+   "defects": [
+    "defect_a"
+   ]
+  }
+ ],
+ "faulty_detected": true,
+ "passed_count": 6,
+ "total": 6
+}
