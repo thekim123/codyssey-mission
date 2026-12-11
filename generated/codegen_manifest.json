@@ -1,0 +1,286 @@
+{
+ "model_sha256": "f9b66ae599cadfe75f49d5ba047a536e05658aa953676b51e5299a08e6ddba85",
+ "files": [
+  "__init__.py",
+  "flight_fsm.py"
+ ],
+ "trace_tags": [
+  {
+   "symbol": "_in_range",
+   "req_ids": [
+    "SRS-024"
+   ]
+  },
+  {
+   "symbol": "_next_due",
+   "req_ids": [
+    "SRS-032",
+    "SRS-033",
+    "SRS-034",
+    "SRS-048"
+   ]
+  },
+  {
+   "symbol": "FlightFsm.__init__",
+   "req_ids": [
+    "SRS-002",
+    "SRS-011",
+    "SRS-019",
+    "SRS-038"
+   ]
+  },
+  {
+   "symbol": "FlightFsm.step",
+   "req_ids": [
+    "SRS-024",
+    "SRS-035",
+    "SRS-036"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._update_runs",
+   "req_ids": [
+    "SRS-002",
+    "SRS-038"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._dispatch",
+   "req_ids": [
+    "SRS-003",
+    "SRS-004",
+    "SRS-005",
+    "SRS-006",
+    "SRS-007",
+    "SRS-008",
+    "SRS-010",
+    "SRS-011",
+    "SRS-012",
+    "SRS-013",
+    "SRS-014",
+    "SRS-017",
+    "SRS-018",
+    "SRS-022",
+    "SRS-023",
+    "SRS-025",
+    "SRS-026",
+    "SRS-027",
+    "SRS-029",
+    "SRS-031"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_01",
+   "req_ids": [
+    "SRS-003",
+    "SRS-005"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_02",
+   "req_ids": [
+    "SRS-007",
+    "SRS-008"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_03",
+   "req_ids": [
+    "SRS-003",
+    "SRS-005",
+    "SRS-006"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_04",
+   "req_ids": [
+    "SRS-003"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_05",
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_06",
+   "req_ids": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-031"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_07",
+   "req_ids": [
+    "SRS-010"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_08",
+   "req_ids": [
+    "SRS-011",
+    "SRS-013",
+    "SRS-014"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_09",
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_10",
+   "req_ids": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-031"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_11",
+   "req_ids": [
+    "SRS-012",
+    "SRS-014"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_12",
+   "req_ids": [
+    "SRS-013",
+    "SRS-014"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_13",
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_14",
+   "req_ids": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-031"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_15",
+   "req_ids": [
+    "SRS-017"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_16",
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_17",
+   "req_ids": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-031"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_18",
+   "req_ids": [
+    "SRS-018"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_19",
+   "req_ids": [
+    "SRS-014",
+    "SRS-025"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._tr_20",
+   "req_ids": [
+    "SRS-018",
+    "SRS-027"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._enter",
+   "req_ids": [
+    "SRS-001",
+    "SRS-002",
+    "SRS-011",
+    "SRS-020",
+    "SRS-021",
+    "SRS-034",
+    "SRS-038"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._emit_pyro",
+   "req_ids": [
+    "SRS-011",
+    "SRS-012",
+    "SRS-013",
+    "SRS-014",
+    "SRS-015",
+    "SRS-025"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._since_enter",
+   "req_ids": [
+    "SRS-011",
+    "SRS-013",
+    "SRS-014"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._since_last",
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._periodic",
+   "req_ids": [
+    "SRS-020",
+    "SRS-021",
+    "SRS-032",
+    "SRS-033",
+    "SRS-034",
+    "SRS-048"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._telemetry",
+   "req_ids": [
+    "SRS-032",
+    "SRS-033",
+    "SRS-034",
+    "SRS-048"
+   ]
+  },
+  {
+   "symbol": "FlightFsm._beacon",
+   "req_ids": [
+    "SRS-019",
+    "SRS-020",
+    "SRS-021"
+   ]
+  }
+ ]
+}
