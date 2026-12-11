@@ -1,0 +1,2 @@
+# 생성물과 해시가 운영체제와 관계없이 같도록 줄바꿈을 LF 로 고정한다 (codegen --check, model_sha256, llm_cache)
+* text=auto eol=lf
