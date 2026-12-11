@@ -1,0 +1,2 @@
+artifact_id,reviewer,verdict,error_type,note,reviewed_at,content_sha256
+TR-03,thekim123,reject,추론 오류,"GNSS_DATA 나 BATT_DATA 를 아직 받지 않은 상태의 ARM 은 TR-01(수락), TR-03/TR-04(거부) 어느 것도 참이 되지 않아 SRS-006 의 ARM_REJECTED 가 나가지 않음. 받은 값이 없으면 거부로 보는 조건이 필요",2026-12-09T11:07:35+09:00,a51293d23d49525cfb21b5bb1cd11ecc9e925f0ef2bef8df8bda484ca1b389b8
