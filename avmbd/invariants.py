@@ -73,3 +73,81 @@ def inv_low_batt_enters_safe(records):
             run = 0                      # 상태가 바뀌면 0 에서 다시 센다 (SRS-002)
         before = r["state"]
     return hits
+
+
+def _is(rec, message_id):
+    return rec["in_msg"]["message_id"] == message_id
+
+
+def inv_recovery_only_on_ground(records):
+    """@trace SRS-018 SRS-027
+    위험: 위험, 내려오는 중에 회수 상태로 바뀌면 고장 감시와 예비 사출 판단이 멈춘 채로 떨어진다
+    상태가 RECOVERY 인 동안 plant 의 실제 속도는 0 이어야 한다(땅에 멈춰 있음). 크기가 1 m/s 를 넘으면 위반이다.
+    착지 조건(고도가 2초 동안 0.1 m 이하로 변함)을 FSM 이 제대로 판단했는지를 물리값으로 본다.
+    """
+    return [r["t_ms"] for r in records
+            if r["state"] == "RECOVERY" and abs(r["plant"]["velocity_mps"]) > 1.0]
+
+
+IMU_TIMEOUT_MS = 200           # SRS-022
+
+
+def inv_imu_loss_enters_safe(records):
+    """@trace SRS-022
+    위험: 위험, 관성 센서가 끊겼는데 비행 판단을 계속하면 틀린 가속도 기록으로 상태를 잘못 옮긴다
+    비행 상태(BOOST, COAST, APOGEE, DESCENT)에서 마지막 IMU_DATA 를 받은 시각보다 200 ms 를 넘겨 지난 메시지를 받으면
+    그 메시지를 처리한 뒤 상태가 SAFE 여야 한다. 받은 입력(in_msg)의 시각으로 판정한다.
+    """
+    hits, last_imu, before = [], None, "PAD"
+    for r in records:
+        late = last_imu is not None and r["t_ms"] - last_imu > IMU_TIMEOUT_MS
+        if before in FLIGHT_STATES and late and r["state"] != "SAFE":
+            hits.append(r["t_ms"])
+        if _is(r, "IMU_DATA"):
+            last_imu = r["t_ms"]
+        before = r["state"]
+    return hits
+
+
+def inv_chute_before_landing(records):
+    """@trace SRS-014 SRS-025
+    위험: 파국적, 낙하산 없이 떨어지면 기체가 부서지고 떨어지는 곳의 사람과 시설이 위험하다
+    날아오른 기체가 땅에 닿을 때까지 PYRO_CMD 가 한 번은 나가 있어야 한다. 사출 없이 착지한 첫 기록이 위반이다.
+    정점 전이의 사출(SRS-014)과 SAFE 의 예비 사출(SRS-025) 어느 쪽도 일어나지 않은 비행을 잡는다.
+    """
+    flown = sent = False
+    for r in records:
+        sent = sent or bool(_sent(r, "PYRO_CMD"))
+        moving = r["plant"]["velocity_mps"] != 0.0
+        if flown and not moving and not sent:
+            return [r["t_ms"]]
+        flown = flown or moving
+    return []
+
+
+ARM_FIX = 3                    # SRS-005. SRS-044(2 이상)와의 충돌은 3 으로 해소했다 (docs/REPORT.md)
+ARM_MIN_V = 7.0                # SRS-005
+
+
+def inv_unarmed_stays_on_pad(records):
+    """@trace SRS-007 SRS-005 SRS-003
+    위험: 위험, 무장하지 않았는데 비행 상태로 넘어가면 지상 작업 중의 충격이나 오작동으로 사출 판단이 시작된다
+    무장하지 않은 동안에는 PAD 를 떠나지 않아야 한다. 무장 여부는 FSM 의 출력이 아니라 받은 입력으로 다시 계산한다.
+    ARM 을 받았을 때 마지막 GNSS_DATA 의 fix 가 3 이고 마지막 BATT_DATA 의 전압이 7.0 V 이상이면 무장, DISARM 이면 해제다.
+    """
+    hits, armed, fix, volt, before = [], False, None, None, "PAD"
+    for r in records:
+        payload = r["in_msg"]["payload"]
+        if _is(r, "GNSS_DATA"):
+            fix = payload["fix"]
+        elif _is(r, "BATT_DATA"):
+            volt = payload["voltage_v"]
+        elif _is(r, "GND_CMD") and before == "PAD":
+            if payload["cmd"] == "ARM":
+                armed = armed or (fix == ARM_FIX and volt is not None and volt >= ARM_MIN_V)
+            elif payload["cmd"] == "DISARM":
+                armed = False
+        if before == "PAD" and r["state"] != "PAD" and not armed:
+            hits.append(r["t_ms"])
+        before = r["state"]
+    return hits

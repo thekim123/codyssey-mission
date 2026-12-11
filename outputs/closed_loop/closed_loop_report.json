@@ -35,26 +35,39 @@
   {
    "defect": "defect_a",
    "detected_by": [
-    "inv_pyro_only_after_apogee"
+    "inv_pyro_only_after_apogee",
+    "inv_recovery_only_on_ground"
    ],
    "detected": true
   },
   {
    "defect": "defect_b",
    "detected_by": [
-    "inv_pyro_at_most_once"
+    "inv_pyro_at_most_once",
+    "inv_recovery_only_on_ground"
    ],
    "detected": true
   },
   {
    "defect": "defect_c",
    "detected_by": [
+    "inv_chute_before_landing",
     "inv_low_batt_enters_safe"
    ],
    "detected": true
   }
  ],
  "by_invariant": [
+  {
+   "invariant_id": "inv_chute_before_landing",
+   "defects": [
+    "defect_c"
+   ]
+  },
+  {
+   "invariant_id": "inv_imu_loss_enters_safe",
+   "defects": []
+  },
   {
    "invariant_id": "inv_low_batt_enters_safe",
    "defects": [
@@ -72,6 +85,17 @@
    "defects": [
     "defect_a"
    ]
+  },
+  {
+   "invariant_id": "inv_recovery_only_on_ground",
+   "defects": [
+    "defect_a",
+    "defect_b"
+   ]
+  },
+  {
+   "invariant_id": "inv_unarmed_stays_on_pad",
+   "defects": []
   }
  ],
  "faulty_detected": true,
