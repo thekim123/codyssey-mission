@@ -51,7 +51,7 @@ LC-04,component,안전 유형 요구사항 인용,true,b7af76c415d4097995c6e6679
 LC-05,component,검토 필수 아님,false,d69b0efbd285313b9b167f9cac0d520a52da4c981a852ecd8ce30fccb76d8d2d,ARCH-LC,thekim123
 TR-01,transition,코드로 그대로 옮겨지는 전이,true,1c0bb16f79c39a1398f2c111c262a0f86e362402599d37b8efee6d135e8e29d2,MODEL-TR-PAD,thekim123
 TR-02,transition,안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,3b55cbe30f702ed2ed0b000298b5135631b1f38aa9f853f459a4dc74e181a7b2,MODEL-TR-PAD,thekim123
-TR-03,transition,코드로 그대로 옮겨지는 전이,true,e693436f83101cc3e4cc2ba750b04206d9a663aeb51b31f8cf2876926b4fa385,MODEL-TR-PAD,thekim123
+TR-03,transition,코드로 그대로 옮겨지는 전이,true,73683c244ae6c50d69f6027e77520f54856ed152b6648c1be8e4ee2c58e836bf,MODEL-TR-PAD,thekim123
 TR-04,transition,코드로 그대로 옮겨지는 전이,true,275738db1904cc009c24b747b974594c9e16a2562f644740d27e71ac4e871a8b,MODEL-TR-PAD,thekim123
 TR-05,transition,안전 필수 전이; 안전 상태로 가는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,e4382b81f2631627495700ee241eb87ef03b8a7add3ec474814aacc7779c244d,MODEL-TR-BOOST,thekim123
 TR-06,transition,안전 필수 전이; 안전 상태로 가는 전이; 안전 유형 요구사항 인용; 코드로 그대로 옮겨지는 전이,true,47126232b4ef7521dadc9ec4ccce71d861d32a287d5a9c56bfbfc1500ab5f5c2,MODEL-TR-BOOST,thekim123
