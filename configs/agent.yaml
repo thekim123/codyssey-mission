@@ -1,0 +1,24 @@
+# 생성 단계(avagent) 설정
+operator: thekim123          # generation_log 의 operator (호출한 사람)
+
+llm:
+  provider: claude-cli       # Claude Code CLI 비대화 모드(claude -p), CLI 로그인 사용
+  model: claude-opus-5-5
+  effort: low                # temperature 를 줄 수 없어 추론 강도를 낮게 고정
+  max_schema_retries: 2      # 스키마 검증에서 거부된 응답을 다시 부르는 횟수
+  timeout_s: 300
+
+retrieval:
+  top_k: 12
+  kinds: [srs, msg, sensor, cpu]   # 주제가 상위 요구사항이므로 근거는 하위 명세에서만 찾는다
+  query_template: "{id} 의 하위 요구사항. {text}"
+
+statemodel:
+  initial_state: PAD
+  terminal: [RECOVERY]          # 끝 상태 (요구사항 7)
+  safety: [SAFE]                # 안전 상태 (요구사항 7)
+  top_k: 12                     # 질의 하나당 SRS 청크 수
+  # 상태마다 두 질의로 찾고, 찾은 요구사항 문장이 가리키는 SRS 를 한 단계 더 따라간다.
+  query_templates:
+    - "{state} 상태에서 받으면 {state} 에서 다른 상태로 전이한다"
+    - "{state} 상태에서 SAFE 로 전이하면 FAULT_EVT 를 내보낸다. PYRO_CMD"

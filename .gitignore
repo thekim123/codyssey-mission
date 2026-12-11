@@ -4,6 +4,11 @@ docs/mission/
 # 평가용 자료는 저장소에서 제외 (요구사항 10)
 eval_data/
 
+# 파이썬 실행 환경
+.venv/
+__pycache__/
+.pytest_cache/
+
 # 비밀 정보
 .env
 *.key
