@@ -1,0 +1,449 @@
+{
+ "tests": [
+  {
+   "test_id": "test_tr_01_pad_to_pad",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-003",
+    "SRS-005",
+    "SRS-044"
+   ],
+   "covers_transitions": [
+    "TR-01"
+   ]
+  },
+  {
+   "test_id": "test_tr_02_pad_to_boost",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-007",
+    "SRS-008",
+    "SRS-009"
+   ],
+   "covers_transitions": [
+    "TR-02"
+   ]
+  },
+  {
+   "test_id": "test_tr_03_pad_to_pad_case_1",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-003",
+    "SRS-005",
+    "SRS-006",
+    "SRS-044"
+   ],
+   "covers_transitions": [
+    "TR-03"
+   ]
+  },
+  {
+   "test_id": "test_tr_03_pad_to_pad_case_2",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-003",
+    "SRS-005",
+    "SRS-006",
+    "SRS-044"
+   ],
+   "covers_transitions": [
+    "TR-03"
+   ]
+  },
+  {
+   "test_id": "test_tr_03_pad_to_pad_case_3",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-003",
+    "SRS-005",
+    "SRS-006",
+    "SRS-044"
+   ],
+   "covers_transitions": [
+    "TR-03"
+   ]
+  },
+  {
+   "test_id": "test_tr_04_pad_to_pad",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-003"
+   ],
+   "covers_transitions": [
+    "TR-04"
+   ]
+  },
+  {
+   "test_id": "test_tr_05_boost_to_safe_case_1",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "covers_transitions": [
+    "TR-05"
+   ]
+  },
+  {
+   "test_id": "test_tr_05_boost_to_safe_case_2",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "covers_transitions": [
+    "TR-05"
+   ]
+  },
+  {
+   "test_id": "test_tr_06_boost_to_safe",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-030",
+    "SRS-031"
+   ],
+   "covers_transitions": [
+    "TR-06"
+   ]
+  },
+  {
+   "test_id": "test_tr_07_boost_to_coast",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-010"
+   ],
+   "covers_transitions": [
+    "TR-07"
+   ]
+  },
+  {
+   "test_id": "test_tr_08_boost_to_apogee",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-011",
+    "SRS-013",
+    "SRS-014"
+   ],
+   "covers_transitions": [
+    "TR-08"
+   ]
+  },
+  {
+   "test_id": "test_tr_09_coast_to_safe_case_1",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "covers_transitions": [
+    "TR-09"
+   ]
+  },
+  {
+   "test_id": "test_tr_09_coast_to_safe_case_2",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "covers_transitions": [
+    "TR-09"
+   ]
+  },
+  {
+   "test_id": "test_tr_10_coast_to_safe",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-030",
+    "SRS-031"
+   ],
+   "covers_transitions": [
+    "TR-10"
+   ]
+  },
+  {
+   "test_id": "test_tr_11_coast_to_apogee",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-012",
+    "SRS-014"
+   ],
+   "covers_transitions": [
+    "TR-11"
+   ]
+  },
+  {
+   "test_id": "test_tr_12_coast_to_apogee",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-013",
+    "SRS-014"
+   ],
+   "covers_transitions": [
+    "TR-12"
+   ]
+  },
+  {
+   "test_id": "test_tr_13_apogee_to_safe_case_1",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "covers_transitions": [
+    "TR-13"
+   ]
+  },
+  {
+   "test_id": "test_tr_13_apogee_to_safe_case_2",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "covers_transitions": [
+    "TR-13"
+   ]
+  },
+  {
+   "test_id": "test_tr_14_apogee_to_safe",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-030",
+    "SRS-031"
+   ],
+   "covers_transitions": [
+    "TR-14"
+   ]
+  },
+  {
+   "test_id": "test_tr_15_apogee_to_descent",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-017"
+   ],
+   "covers_transitions": [
+    "TR-15"
+   ]
+  },
+  {
+   "test_id": "test_tr_16_descent_to_safe_case_1",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "covers_transitions": [
+    "TR-16"
+   ]
+  },
+  {
+   "test_id": "test_tr_16_descent_to_safe_case_2",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ],
+   "covers_transitions": [
+    "TR-16"
+   ]
+  },
+  {
+   "test_id": "test_tr_17_descent_to_safe",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-026",
+    "SRS-029",
+    "SRS-030",
+    "SRS-031"
+   ],
+   "covers_transitions": [
+    "TR-17"
+   ]
+  },
+  {
+   "test_id": "test_tr_18_descent_to_recovery",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-018"
+   ],
+   "covers_transitions": [
+    "TR-18"
+   ]
+  },
+  {
+   "test_id": "test_tr_19_safe_to_safe",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-014",
+    "SRS-025"
+   ],
+   "covers_transitions": [
+    "TR-19"
+   ]
+  },
+  {
+   "test_id": "test_tr_20_safe_to_recovery",
+   "file": "test_transitions.py",
+   "verifies": [
+    "SRS-018",
+    "SRS-027"
+   ],
+   "covers_transitions": [
+    "TR-20"
+   ]
+  },
+  {
+   "test_id": "test_bh_state_evt_once_per_change",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-001",
+    "SRS-034"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_run_count_kept_across_other_messages",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-002",
+    "SRS-038"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_run_count_reset_by_miss",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-002",
+    "SRS-038"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_run_count_reset_by_state_change",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-002",
+    "SRS-038"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_ignore_cmd_in_boost",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-004",
+    "SRS-026"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_ignore_cmd_in_safe",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-004",
+    "SRS-026"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_pyro_once_per_flight",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-015"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_gnss_hold_last_position",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-019"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_beacon_period_and_position",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-020",
+    "SRS-021"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_range_out_of_range_sample_dropped",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-024"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_range_out_of_range_value_not_stored",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-024"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_telemetry_period_and_fields",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-032",
+    "SRS-033",
+    "SRS-034",
+    "SRS-048"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_telemetry_no_drift_with_sparse_input",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-032",
+    "SRS-033",
+    "SRS-034",
+    "SRS-048"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_telemetry_continues_in_safe",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-032",
+    "SRS-033",
+    "SRS-034",
+    "SRS-048"
+   ],
+   "covers_transitions": []
+  },
+  {
+   "test_id": "test_bh_order_same_time_in_arrival_order",
+   "file": "test_behaviors.py",
+   "verifies": [
+    "SRS-035",
+    "SRS-036"
+   ],
+   "covers_transitions": []
+  }
+ ],
+ "transition_coverage": 1.0
+}
