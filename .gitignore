@@ -4,6 +4,9 @@ docs/mission/
 # 평가용 자료는 저장소에서 제외 (요구사항 10)
 eval_data/
 
+# 오류를 심은 명세(spec_pkg_invalid)로 실행해 본 출력 (README 의 예시 명령)
+outputs/spec_invalid/
+
 # 파이썬 실행 환경
 .venv/
 __pycache__/

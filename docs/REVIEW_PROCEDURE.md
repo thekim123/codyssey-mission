@@ -1,5 +1,17 @@
 # 검토 절차
 
+AI가 만든 산출물을 사람이 요구사항 문장과 견주어 검토하는 절차다. 검토 필수 산출물이 모두 승인되어야 코드 생성(`avmbd.codegen`)이 실행된다. 지금은 산출물 80건 가운데 28건이 검토 필수이고 28건 모두 승인됐다(`outputs/review/review_status.json`).
+
+```mermaid
+flowchart LR
+    gen[생성<br/>avagent] --> queue[대기열<br/>avreview.queue]
+    queue --> record[사람 검토<br/>avreview.record]
+    record --> status{현황<br/>avreview.status}
+    status -- 모두 승인 --> codegen[코드 생성<br/>avmbd.codegen]
+    status -- 거부한 전이 --> fixes[수정 목록<br/>model_fixes.yaml]
+    fixes --> gen
+```
+
 검토 정책은 `configs/review_policy.yaml`에, 도구는 `avreview/`에 있다. 검토는 아래 순서로 실행한다.
 
 ```
@@ -7,6 +19,15 @@ python -m avreview.queue --arch outputs/arch --design outputs/design --model out
 python -m avreview.record --output outputs/review --reviewer <이름> --verdict accept --error-type 없음 --note "<본 것>" <artifact_id ...>
 python -m avreview.status --output outputs/review
 ```
+
+| 절 | 적은 것 |
+|---|---|
+| [1. 검토 필수 산출물](#1-검토-필수-산출물) | 무엇을 반드시 검토하는지와 그 범위를 정한 이유 |
+| [2. 검토 기준](#2-검토-기준) | 검토자가 보는 것과 판정 세 가지의 뜻 |
+| [3. 검토자 규칙](#3-검토자-규칙) | 실행자와 검토자를 나누는 규칙, 한 사람이 진행한 이 저장소의 설정 |
+| [4. reject한 항목 처리](#4-reject한-항목-처리) | 거부한 전이를 수정 목록으로 고치는 순서와 실제 사례 |
+| [5. 해시가 바뀐 산출물의 재검토](#5-해시가-바뀐-산출물의-재검토) | 산출물이 바뀌면 이전 승인을 세지 않는 규칙 |
+| [6. 출력 검증 근거](#6-출력-검증-근거) | LLM과 코드 생성기의 출력을 무엇으로 검증하는지, 그 검증의 한계, 인증 활동과의 대응 |
 
 ## 1. 검토 필수 산출물
 
