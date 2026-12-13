@@ -3,8 +3,11 @@
 함수마다 폐루프 실행 기록 하나(plant.run_scenario 가 돌려준 시각순 목록)를 받아
 속성을 어긴 기록의 t_ms 목록을 돌려준다. 위반이 없으면 빈 목록이다.
 
-판정은 FSM 이 스스로 보고한 상태보다 plant 의 잡음 없는 물리값을 먼저 쓴다.
-FSM 이 센서에 속아 상태를 잘못 판단해도 불변식은 실제 비행을 기준으로 잡아내야 하기 때문이다.
+판정에 쓰는 값은 속성의 성격에 따라 다르다 (docs/REPORT.md 안전 속성 절).
+- 결과를 보는 속성(사출 시점, 착지 전 사출, 회수 상태)은 plant 의 잡음 없는 물리값으로 판정한다.
+  FSM 이 센서에 속아 상태를 잘못 판단해도 실제 비행을 기준으로 잡아내야 하기 때문이다.
+- 반응을 보는 속성(저전압, IMU 끊김, 무장 전 PAD 유지)은 FSM 이 받은 입력(in_msg)으로 판정한다.
+  요구사항이 '이런 입력을 받으면 이렇게 반응한다'는 규칙이기 때문이다.
 """
 
 
@@ -114,14 +117,20 @@ def inv_chute_before_landing(records):
     위험: 파국적, 낙하산 없이 떨어지면 기체가 부서지고 떨어지는 곳의 사람과 시설이 위험하다
     날아오른 기체가 땅에 닿을 때까지 PYRO_CMD 가 한 번은 나가 있어야 한다. 사출 없이 착지한 첫 기록이 위반이다.
     정점 전이의 사출(SRS-014)과 SAFE 의 예비 사출(SRS-025) 어느 쪽도 일어나지 않은 비행을 잡는다.
+    착지는 고도로 판정한다. 발사 전 고도(첫 기록의 고도)보다 높아졌다가 그 고도로 돌아온 기록이 착지다.
+    속도가 0 인지로 판정하지 않는다. 정점에서도 속도가 0.0 으로 기록되는 순간이 있어, 사출 직전의 정상 비행을
+    착지로 잘못 본다(plant 시드 85, 91 등에서 실제로 나왔다).
     """
+    if not records:
+        return []
+    ground = records[0]["plant"]["altitude_m"]
     flown = sent = False
     for r in records:
         sent = sent or bool(_sent(r, "PYRO_CMD"))
-        moving = r["plant"]["velocity_mps"] != 0.0
-        if flown and not moving and not sent:
+        in_air = r["plant"]["altitude_m"] > ground
+        if flown and not in_air and not sent:
             return [r["t_ms"]]
-        flown = flown or moving
+        flown = flown or in_air
     return []
 
 

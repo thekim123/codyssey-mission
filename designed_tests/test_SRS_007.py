@@ -23,6 +23,7 @@ def test_srs_007_rejected_arm_stays_on_pad(flight):
     assert [p["code"] for p in flight.sent("FAULT_EVT")] == ["ARM_REJECTED"]
     flight.imu(60.0, 20)
     assert flight.state == "PAD"
+    assert flight.sent("STATE_EVT") == []
 
 
 def test_srs_007_disarm_blocks_liftoff(flight):

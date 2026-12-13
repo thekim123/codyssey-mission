@@ -1,4 +1,4 @@
-"""시험 하네스가 함께 쓰는 것: 폴더에서 모듈을 불러오고 FSM 에 메시지를 넣는다."""
+"""시나리오 실행과 폐루프 실행이 함께 쓰는 것: 생성 코드와 제공 plant 를 파일 경로로 불러온다."""
 import importlib.util
 from pathlib import Path
 

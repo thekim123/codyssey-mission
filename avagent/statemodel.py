@@ -42,7 +42,8 @@ GUARD_TERMS = {
     "run_abs": re.compile(rf"run\(abs\(({_MSG})\.({_FIELD}) - prev\) (<=|<) ({_NUM})\) >= (\d+)"),
     "since_enter": re.compile(rf"since_enter\(({_WORD})\) (>=|>) (\d+)"),
     "since_last": re.compile(rf"since_last\(({_MSG})\) (>=|>) (\d+)"),
-    # 사람이 넣는 수정(configs/model_fixes.yaml)에서만 쓴다. LLM 에게 주는 부품 설명(GUARD_HELP)에는 없다.
+    # 사람이 넣는 수정(configs/model_fixes.yaml)을 위한 부품이다. LLM 에게 주는 부품 설명(GUARD_HELP)에는
+    # 없어서 LLM 이 쓸 일이 없지만, 검사는 누가 쓰든 똑같이 한다.
     "not_all": re.compile(r"not\((.+)\)"),
 }
 ACTION_TERMS = {

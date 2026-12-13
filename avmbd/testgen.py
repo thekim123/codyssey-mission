@@ -106,7 +106,6 @@ class Script:
         self.armed = False
         self.pyro = False
         self.alt = NOMINAL["BARO_DATA"]["altitude_m"]
-        self.received = set()
         self.late_by_same = False     # since_last 시험에서 끊긴 메시지 자신을 늦게 넣을지
 
     def add(self, line):
@@ -122,7 +121,6 @@ class Script:
 
     def sample(self, message_id, capture=False, **fields):
         """IMU 한 프레임을 넣고 같은 시각에 message_id 를 넣는다. IMU_DATA 면 프레임 자체가 표본이다."""
-        self.received.add(message_id)
         head = "out = " if capture else ""
         if message_id == "IMU_DATA":
             self.add(f"{head}d.frame({fields['accel_z']!r})")
@@ -388,11 +386,10 @@ class Generator:
         expect = probe["to"] if "set armed" in t["actions"] else probe["from"]
         s.comment(f"확인: {probe['id']} 의 나머지 조건을 채웠을 때 "
                   + ("전이하면 무장된 것이다" if expect == probe["to"] else "전이하지 않으면 무장되지 않은 것이다"))
-        armed, s.armed = s.armed, True          # 무장 절차를 다시 넣지 않고 나머지 조건만 채운다
+        # fire 대신 stream 만 부른다. prerequisites(무장 절차)를 다시 넣지 않고 나머지 조건의 입력 열만 채운다
         before, last, _b = s.stream(probe)
         before()
         last()
-        s.armed = armed
         s.expect_state(expect)
 
     # ---- behavior 시험
@@ -510,12 +507,11 @@ class Generator:
         s.add("assert len(d.sent('PYRO_CMD')) == 1")
         s.goto(safety)
         s.comment(f"{again['id']} 의 나머지 조건을 채워도 이미 사출했으므로 다시 내보내지 않는다")
-        s.pyro = False                           # 줄만 만들기 위해 문맥을 잠시 돌린다
+        # fire 대신 stream 만 부른다. fire 는 이미 사출한 문맥에서 'not pyro_sent' 를 채울 수 없다며 멈춘다
         before, last, _b = s.stream(again)
         before()
         last()
         before()
-        s.pyro = True
         s.add("assert len(d.sent('PYRO_CMD')) == 1")
         self.add_test("test_behaviors.py", "test_bh_pyro_once_per_flight", bh["req_ids"], [],
                       f"{bh['id']}: {bh['text']}", s)

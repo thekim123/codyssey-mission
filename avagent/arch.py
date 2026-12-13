@@ -200,7 +200,10 @@ def generate(config, index_dir, mode, cache_dir):
             response["functions"], call_id, set(retrieved_ids), chunk_ref, req_ids_known, taken, rejected))
     functions.sort(key=lambda f: f["id"])
 
-    # 구성요소 호출의 근거: 채택된 기능이 인용한 청크와 메시지 청크 전부.
+    # 구성요소 호출의 retrieved_ids: 채택된 기능이 인용한 청크와 메시지 청크 전부.
+    # 프롬프트에는 기능 목록(ID, 이름, 요구사항, 입출력)과 메시지 청크의 본문만 넣는다. 기능이 인용한 청크는
+    # 본문을 다시 넣지 않는다. 구성요소의 evidence_chunks 를 LLM 이 고르지 않고 속한 기능의 인용에서
+    # 코드로 정하므로(accept_components), 그 청크들도 이 호출의 근거 목록에 함께 적는다.
     retrieved_ids = sorted({c for f in functions for c in f["evidence_chunks"]}
                            | {c["chunk_id"] for c in index.chunks if c["kind"] == "msg"})
     call_id = "ARCH-LC"

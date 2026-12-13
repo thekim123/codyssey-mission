@@ -219,11 +219,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="물리 아키텍처와 메시지 처리 흐름 생성")
     ap.add_argument("--config", required=True)
     ap.add_argument("--arch", required=True, help="논리 아키텍처 폴더 (예 outputs/arch)")
-    ap.add_argument("--spec", required=True, help="구조화 명세 폴더 (예 outputs/spec)")
+    ap.add_argument("--spec", required=True,
+                    help="구조화 명세 폴더 (예 outputs/spec). 출력 규격의 인자라 받지만 이 단계는 읽지 않는다. "
+                         "요구사항 문장은 --index 의 청크에서, 메시지와 노드는 --spec-pkg 의 yaml 에서 읽는다")
     ap.add_argument("--llm", required=True, choices=("live", "replay"))
     ap.add_argument("--output", required=True, help="출력 폴더 (예 outputs/design)")
-    ap.add_argument("--index", default="outputs/index")
-    ap.add_argument("--spec-pkg", default="spec_pkg")
+    ap.add_argument("--index", default="outputs/index", help="검색 색인 폴더 (요구사항 청크)")
+    ap.add_argument("--spec-pkg", default="spec_pkg", help="interfaces.yaml 과 hardware.yaml 이 있는 폴더")
     ap.add_argument("--cache-dir", default="llm_cache")
     args = ap.parse_args(argv)
     with open(args.config, encoding="utf-8") as fh:
