@@ -1,0 +1,60 @@
+{
+ "k": 5,
+ "queries": 30,
+ "hits": 26,
+ "recall_at_k": 0.8666666666666667,
+ "failures": [
+  {
+   "query_id": "Q-DEV-27",
+   "gold_ids": [
+    "SRS-010"
+   ],
+   "retrieved_ids": [
+    "CH-CON-004",
+    "CH-CON-007",
+    "CH-CON-005",
+    "CH-SRS-014",
+    "CH-SRS-001"
+   ]
+  },
+  {
+   "query_id": "Q-DEV-28",
+   "gold_ids": [
+    "SRS-012"
+   ],
+   "retrieved_ids": [
+    "CH-SRS-007",
+    "CH-CON-003",
+    "CH-CON-002",
+    "CH-CON-001",
+    "CH-SRS-002"
+   ]
+  },
+  {
+   "query_id": "Q-DEV-29",
+   "gold_ids": [
+    "SRS-018"
+   ],
+   "retrieved_ids": [
+    "CH-SRS-028",
+    "CH-SRS-038",
+    "CH-CON-005",
+    "CH-SRS-037",
+    "CH-CON-003"
+   ]
+  },
+  {
+   "query_id": "Q-DEV-30",
+   "gold_ids": [
+    "SRS-029"
+   ],
+   "retrieved_ids": [
+    "CH-CON-009",
+    "CH-SYS-010",
+    "CH-SYS-001",
+    "CH-SYS-002",
+    "CH-SRS-014"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "scenario_set": "scenarios_eval",
+ "results": [
+  {
+   "scenario_id": "baro_spike",
+   "passed": true,
+   "state_mismatches": [],
+   "emitted_mismatches": [],
+   "first_diff_t_ms": null
+  },
+  {
+   "scenario_id": "early_arm_cmd",
+   "passed": true,
+   "state_mismatches": [],
+   "emitted_mismatches": [],
+   "first_diff_t_ms": null
+  },
+  {
+   "scenario_id": "imu_dropout",
+   "passed": true,
+   "state_mismatches": [],
+   "emitted_mismatches": [],
+   "first_diff_t_ms": null
+  },
+  {
+   "scenario_id": "late_apogee",
+   "passed": true,
+   "state_mismatches": [],
+   "emitted_mismatches": [],
+   "first_diff_t_ms": null
+  },
+  {
+   "scenario_id": "low_battery",
+   "passed": true,
+   "state_mismatches": [],
+   "emitted_mismatches": [],
+   "first_diff_t_ms": null
+  },
+  {
+   "scenario_id": "nominal",
+   "passed": true,
+   "state_mismatches": [],
+   "emitted_mismatches": [],
+   "first_diff_t_ms": null
+  }
+ ],
+ "passed_count": 6,
+ "total": 6,
+ "nominal_passed": true
+}

@@ -255,7 +255,7 @@ eval_data/
 
 ### 제출 전에 한 모의 실행
 
-`outputs/eval_mock/`과 `outputs/challenge_mock/`은 제출 전에 개발용 자료를 `eval_data/` 자리에 복사해 게이트 수와 키 형식만 확인한 결과다. 평가 결과가 아니다. 진짜 평가 결과가 들어갈 `outputs/eval/`, `outputs/challenge/`와 섞이지 않게 출력 폴더를 따로 주었다.
+`outputs/eval_mock/`과 `outputs/challenge_mock/`은 제출 전에 개발용 자료를 `eval_data/` 자리에 복사해 게이트 수와 키 형식만 확인한 결과다. 평가 결과가 아니다. 진짜 평가 결과가 들어갈 `outputs/eval/`, `outputs/challenge/`와 섞이지 않게 출력 폴더를 따로 주었다. 제출 커밋의 `outputs/eval/`에는 `outputs/eval_mock/`과 같은 파일을 복사해 두었다. 평가자가 같은 명령을 실행하면 이 폴더가 평가용 자료의 결과로 덮어쓰인다.
 
 ```
 python -m aveval.mock --output eval_data
